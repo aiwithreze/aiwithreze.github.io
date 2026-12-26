@@ -74,6 +74,15 @@
     ::-webkit-scrollbar-track { background: #0A0A0C; }
     ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3B3B48; }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #0B0B0F inset !important;
+      -webkit-text-fill-color: #FAFAFA !important;
+      caret-color: #FAFAFA;
+      transition: background-color 5000s ease-in-out 0s;
+    }
   </style>
 </head>
 <body class="bg-obsidian bg-grid-pattern min-h-screen flex flex-col antialiased selection:bg-flame/30 selection:text-white">
@@ -283,14 +292,7 @@
           </div>
         </div>
 
-        <!-- Top AdSense Slot Placeholder -->
-        <div class="mt-6 rounded-xl border border-dashed border-borderDark ad-slot px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2 py-0.5 rounded bg-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Ad Slot</span>
-            <span class="text-xs text-zinc-400">Responsive Leaderboard (728×90 Desktop / 320×100 Mobile) — Ready for Google AdSense after connecting your custom domain</span>
-          </div>
-          <span class="text-[11px] font-mono text-zinc-500">#ad-home-top</span>
-        </div>
+        <!-- Optional Google AdSense Leaderboard Slot (#ad-home-top): paste your AdSense code here once approved -->
 
         <!-- Results Count -->
         <div class="mt-6 mb-4 flex items-center justify-between">
@@ -478,12 +480,7 @@
             </div>
           </div>
 
-          <!-- Detail Page AdSense Slot Placeholder -->
-          <div class="rounded-xl border border-dashed border-borderDark ad-slot p-5 text-center space-y-1">
-            <span class="inline-block px-2 py-0.5 rounded bg-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Ad Slot • In-Content</span>
-            <p class="text-xs text-zinc-400">336×280 / Responsive Google AdSense Unit — High-visibility placement right below the GitHub links</p>
-            <div class="text-[11px] font-mono text-zinc-500">#ad-reel-detail-mid</div>
-          </div>
+          <!-- Optional Google AdSense In-Content Slot (#ad-reel-detail-mid): paste your AdSense code here once approved -->
         </div>
       </div>
 
@@ -628,23 +625,23 @@
           </div>
         </a>
 
-        <a href="mailto:fk30022310@gmail.com?subject=Help%20Request%20-%20ai%20with%20reze" class="card-hover p-5 rounded-2xl bg-card border border-flame/35 flex items-center gap-3.5">
+        <a href="mailto:itssoulff774@gmail.com?subject=Help%20Request%20-%20ai%20with%20reze" class="card-hover p-5 rounded-2xl bg-card border border-flame/35 flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-flame/15 border border-flame/35 text-flame flex items-center justify-center shrink-0">
             <i data-lucide="mail" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
             <div class="text-xs text-flame font-semibold">Gmail Support</div>
-            <div class="font-bold text-white text-sm truncate">fk30022310@gmail.com ↗</div>
+            <div class="font-bold text-white text-sm truncate">itssoulff774@gmail.com ↗</div>
           </div>
         </a>
 
-        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="card-hover p-5 rounded-2xl bg-card border border-borderDark flex items-center gap-3.5">
+        <a href="https://ig.me/m/ai_with_reze" target="_blank" rel="noopener noreferrer" class="card-hover p-5 rounded-2xl bg-card border border-pink-500/30 flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-500/35 text-pink-400 flex items-center justify-center shrink-0">
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
-            <div class="text-xs text-pink-400 font-semibold">Instagram DM</div>
-            <div class="font-bold text-white text-sm truncate">@ai_with_reze ↗</div>
+            <div class="text-xs text-pink-400 font-semibold">Instagram Direct DM</div>
+            <div class="font-bold text-white text-sm truncate">Chat with @ai_with_reze ↗</div>
           </div>
         </a>
       </div>
@@ -652,7 +649,7 @@
       <!-- Problem Submission Form -->
       <div class="rounded-2xl bg-card border border-borderDark p-6 sm:p-8">
         <h2 class="text-xl font-bold text-white mb-1">Describe Your Problem</h2>
-        <p class="text-xs sm:text-sm text-zinc-400 mb-5">Fill out your question and choose whether to send it directly to my Gmail (<code class="text-zinc-200">fk30022310@gmail.com</code>) or open it pre-filled on WhatsApp (<code class="text-zinc-200">+91 8745921272</code>).</p>
+        <p class="text-xs sm:text-sm text-zinc-400 mb-5">Fill out your question and choose whether to send it directly to my Gmail (<code class="text-zinc-200">itssoulff774@gmail.com</code>) or open it pre-filled on WhatsApp (<code class="text-zinc-200">+91 8745921272</code>).</p>
 
         <form id="helpDeskForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -678,15 +675,20 @@
             <textarea id="helpMessage" rows="4" required placeholder="Explain what you need help with..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame"></textarea>
           </div>
           <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" class="px-6 py-3 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-lg shadow-flame/25">
+            <button id="helpSendGmailBtn" type="submit" class="px-6 py-3 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-lg shadow-flame/25">
               <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Send to Gmail</span>
+              <span id="helpSendGmailLabel">Send to Gmail</span>
             </button>
             <button id="helpSendWhatsappBtn" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm inline-flex items-center gap-2 transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Send on WhatsApp ↗</span>
             </button>
+            <button id="helpSendInstagramBtn" type="button" class="px-6 py-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Copy &amp; DM on Instagram ↗</span>
+            </button>
           </div>
+          <div id="helpDeskStatus" class="hidden sm:col-span-2 rounded-xl p-4 text-xs sm:text-sm border"></div>
         </form>
       </div>
     </section>
@@ -756,9 +758,9 @@
           <div class="text-xs text-emerald-400 mb-1">WhatsApp Help Desk</div>
           <div class="font-bold text-white">+91 8745921272 ↗</div>
         </a>
-        <a href="mailto:fk30022310@gmail.com" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
+        <a href="mailto:itssoulff774@gmail.com" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
           <div class="text-xs text-zinc-400 mb-1">Support Email</div>
-          <div class="font-bold text-white">fk30022310@gmail.com ↗</div>
+          <div class="font-bold text-white">itssoulff774@gmail.com ↗</div>
         </a>
         <a href="https://instagram.com/aitipsuser" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
           <div class="text-xs text-zinc-400 mb-1">Instagram • Free AI Page</div>
@@ -817,7 +819,7 @@
         <span class="hidden sm:inline text-zinc-600">|</span>
         <div class="flex items-center gap-3">
           <a href="https://wa.me/918745921272" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">WhatsApp: +91 8745921272</a>
-          <a href="mailto:fk30022310@gmail.com" class="text-zinc-300 hover:text-flame">fk30022310@gmail.com</a>
+          <a href="mailto:itssoulff774@gmail.com" class="text-zinc-300 hover:text-flame">itssoulff774@gmail.com</a>
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
@@ -859,7 +861,7 @@
 
       <div class="pt-3 border-t border-borderDark grid grid-cols-2 gap-2.5">
         <a href="https://wa.me/918745921272?text=Hi%20ai%20with%20reze!%20I%20want%20to%20get%20the%20Rs%2099%20AI%20Reel%20Pack." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition">WhatsApp Now ↗</a>
-        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-surface border border-borderDark hover:border-flame text-zinc-200 text-xs font-bold text-center transition">DM Instagram ↗</a>
+        <button id="packDmInstagramBtn" type="button" class="py-2.5 px-3 rounded-xl bg-pink-600/20 border border-pink-500/40 hover:bg-pink-600 text-pink-200 hover:text-white text-xs font-bold text-center transition">Copy &amp; DM Instagram ↗</button>
       </div>
     </div>
   </div>
@@ -911,9 +913,10 @@
   <script src="skills-data.js"></script>
   <script>
     // ==================== OWNER SUPPORT & ALERT CONFIG ====================
-    const OWNER_EMAIL = 'fk30022310@gmail.com';
+    const OWNER_EMAIL = 'itssoulff774@gmail.com';
     const OWNER_WHATSAPP = '918745921272';
-    const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/fk30022310@gmail.com';
+    const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+    const WEB3FORMS_ACCESS_KEY = 'b88181a0-9476-4df5-b548-3068be07f78d';
 
     // ==================== GITHUB & ICON SVGs ====================
     const GITHUB_SVG = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
@@ -933,16 +936,33 @@
     }
 
     async function sendOwnerEmailNotification(subject, payloadObj) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: subject, _captcha: 'false', ...payloadObj })
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: subject,
+            from_name: 'ai with reze Website',
+            ...payloadObj
+          }),
+          signal: controller.signal
         });
-        return res.ok;
+        clearTimeout(timer);
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+        const ok = Boolean(res.ok && data.success === true);
+        return { ok, message: data.message || '' };
       } catch (_) {
-        return false;
+        clearTimeout(timer);
+        return { ok: false, message: 'network_error' };
       }
+    }
+
+    function buildGmailComposeUrl(subject, bodyText) {
+      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OWNER_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
     }
 
     // ==================== REELS DATA (HIGHLIGHTED TAG ABOVE + TOOL NAME BELOW) ====================
@@ -1724,10 +1744,7 @@
     });
 
     document.getElementById('detailPlayBtn').addEventListener('click', () => {
-      if (!currentDetailReel || !currentDetailReel.video) return;
-      const box = document.getElementById('detailVideoContainer');
-      if (!box) return;
-      box.innerHTML = '<video controls autoplay playsinline preload="none" poster="' + currentDetailReel.thumb + '" class="w-full h-full object-cover bg-black"><source src="videos/' + currentDetailReel.video + '" type="video/mp4">Your browser does not support video playback.</video>';
+      document.getElementById('detailPlayingPanel').classList.remove('hidden');
     });
     document.getElementById('detailStopPlayBtn').addEventListener('click', () => {
       document.getElementById('detailPlayingPanel').classList.add('hidden');
@@ -1743,43 +1760,106 @@
       if (e.target === document.getElementById('reelPackModal')) closeReelPackModal();
     });
 
+    document.getElementById('packDmInstagramBtn').addEventListener('click', () => {
+      const name = document.getElementById('packLeadName').value.trim();
+      const dmText = name
+        ? `Hi ai with reze! My name is ${name}. I want to get the ₹99 AI Reel Pack.`
+        : 'Hi ai with reze! I want to get the ₹99 AI Reel Pack.';
+      copyText(dmText, 'Message copied! Paste it in the Instagram DM chat.');
+      window.open('https://ig.me/m/ai_with_reze', '_blank', 'noopener,noreferrer');
+    });
+
     document.getElementById('reelPackLeadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const origText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending request...'; }
       const name = document.getElementById('packLeadName').value.trim();
       const contact = document.getElementById('packLeadContact').value.trim();
-      const sent = await sendOwnerEmailNotification('AI Reel Pack (Rs 99) Buyer Request!', {
+      const result = await sendOwnerEmailNotification('AI Reel Pack (Rs 99) Buyer Request!', {
         buyer_name: name,
         buyer_contact: contact,
         bundle: 'AI Reel Pack (₹99)'
       });
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
       e.target.reset();
       closeReelPackModal();
-      showToast(sent ? `Request sent to ${OWNER_EMAIL}! We will reach out shortly.` : `Request saved — you can also ping +91 ${OWNER_WHATSAPP.slice(2)} on WhatsApp!`);
+      if (result.ok) {
+        showToast(`Request sent to ${OWNER_EMAIL}! We will reach out shortly.`);
+      } else {
+        const gmailUrl = buildGmailComposeUrl('AI Reel Pack (Rs 99) Request', `Hi ai with reze,\n\nName: ${name}\nContact: ${contact}\nI want to get the ₹99 AI Reel Pack.`);
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        showToast('Opened pre-filled Gmail compose so your request reaches us directly!');
+      }
     });
 
-    // Help Desk Form (Gmail + WhatsApp)
+    // Help Desk Form (Gmail + WhatsApp + Instagram Direct DM)
     document.getElementById('helpDeskForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('helpName').value.trim();
       const contact = document.getElementById('helpContact').value.trim();
       const topic = document.getElementById('helpTopic').value;
       const message = document.getElementById('helpMessage').value.trim();
-      const sent = await sendOwnerEmailNotification(`Help Desk: ${topic} (${name})`, {
+      const btn = document.getElementById('helpSendGmailBtn');
+      const lbl = document.getElementById('helpSendGmailLabel');
+      const statusBox = document.getElementById('helpDeskStatus');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-wait');
+      lbl.textContent = 'Sending to Gmail...';
+      statusBox.className = 'sm:col-span-2 rounded-xl p-4 text-xs sm:text-sm border border-flame/40 bg-flame/10 text-orange-200';
+      statusBox.innerHTML = 'Sending your message to <strong>' + escapeHtml(OWNER_EMAIL) + '</strong>...';
+
+      const result = await sendOwnerEmailNotification(`Help Desk: ${topic} (${name})`, {
         name,
         contact,
         topic,
         message
       });
-      e.target.reset();
-      showToast(sent ? `Help ticket sent to ${OWNER_EMAIL}!` : `Ticket recorded — tap WhatsApp for instant reply!`);
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-70', 'cursor-wait');
+      lbl.textContent = 'Send to Gmail';
+
+      const subject = `Help Desk: ${topic} (${name})`;
+      const bodyText = `Hi ai with reze,\n\nName: ${name}\nContact: ${contact}\nTopic: ${topic}\n\nProblem:\n${message}`;
+      const gmailUrl = buildGmailComposeUrl(subject, bodyText);
+
+      if (result.ok) {
+        e.target.reset();
+        statusBox.className = 'sm:col-span-2 rounded-xl p-4 text-xs sm:text-sm border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+        statusBox.innerHTML = '<strong>Sent!</strong> Your help request has been delivered to <code>' + escapeHtml(OWNER_EMAIL) + '</code>.';
+        showToast(`Help ticket sent to ${OWNER_EMAIL}!`);
+      } else {
+        statusBox.className = 'sm:col-span-2 rounded-xl p-4 text-xs sm:text-sm border border-amber-400/40 bg-amber-400/10 text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        statusBox.innerHTML = '<span>Could not send directly right now. Tap to send pre-filled in Gmail:</span>'
+          + '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-flame hover:bg-flameHover text-white font-bold text-xs text-center transition">Open Pre-Filled Gmail ↗</a>';
+        showToast('Tap "Open Pre-Filled Gmail" below to send immediately!');
+      }
     });
 
     document.getElementById('helpSendWhatsappBtn').addEventListener('click', () => {
       const name = document.getElementById('helpName').value.trim() || 'Visitor';
+      const contact = document.getElementById('helpContact').value.trim();
       const topic = document.getElementById('helpTopic').value;
       const message = document.getElementById('helpMessage').value.trim() || 'I need help with ai with reze.';
-      const text = encodeURIComponent(`Hi ai with reze!\nName: ${name}\nTopic: ${topic}\nProblem: ${message}`);
+      const contactLine = contact ? `\nContact: ${contact}` : '';
+      const text = encodeURIComponent(`Hi ai with reze!\nName: ${name}${contactLine}\nTopic: ${topic}\nProblem: ${message}`);
       window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('helpSendInstagramBtn').addEventListener('click', () => {
+      const name = document.getElementById('helpName').value.trim() || 'Visitor';
+      const contact = document.getElementById('helpContact').value.trim();
+      const topic = document.getElementById('helpTopic').value;
+      const message = document.getElementById('helpMessage').value.trim() || 'I need help with ai with reze.';
+      const contactLine = contact ? `\nContact: ${contact}` : '';
+      const dmText = `Hi ai with reze!\nName: ${name}${contactLine}\nTopic: ${topic}\nProblem: ${message}`;
+      copyText(dmText, 'Problem copied! Paste it in the Instagram DM chat.');
+      const statusBox = document.getElementById('helpDeskStatus');
+      statusBox.className = 'sm:col-span-2 rounded-xl p-4 text-xs sm:text-sm border border-pink-500/40 bg-pink-500/10 text-pink-200';
+      statusBox.innerHTML = '<strong>Message copied to clipboard!</strong> Instagram Direct DM chat is opening — just press <strong>Paste &amp; Send</strong>.';
+      window.open('https://ig.me/m/ai_with_reze', '_blank', 'noopener,noreferrer');
     });
 
     // Auth Modal
