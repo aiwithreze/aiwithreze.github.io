@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ai with reze — GitHub Repos, Skill Files, AI Reel Pack &amp; Free AI Reels</title>
+  <meta name="description" content="Explore curated GitHub repositories, visual AI skill files and prompts, Claude Skill hub, AI Reel Pack, and free AI tools by ai with reze." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#121216',
+            card: '#16161B',
+            borderDark: '#24242C',
+            flame: '#EE5A1E',
+            flameHover: '#FF6B2E',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0C;
+      color: #F4F4F6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+    .hero-glow {
+      background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(238, 90, 30, 0.16) 0%, rgba(238, 90, 30, 0.03) 50%, transparent 80%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(238, 90, 30, 0.55);
+      box-shadow: 0 12px 32px -12px rgba(238, 90, 30, 0.22);
+    }
+    .ad-slot {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.015),
+        rgba(255, 255, 255, 0.015) 10px,
+        rgba(255, 255, 255, 0.03) 10px,
+        rgba(255, 255, 255, 0.03) 20px
+      );
+    }
+    @keyframes focusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(238, 90, 30, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(238, 90, 30, 0); }
+    }
+    .dm-focus-ring {
+      animation: focusPulse 1.4s ease-in-out 2;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B3B48; }
+  </style>
+</head>
+<body class="bg-obsidian bg-grid-pattern min-h-screen flex flex-col antialiased selection:bg-flame/30 selection:text-white">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-borderDark/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Clickable Profile Pic -> Instagram + Brand Name -> Home -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          id="navInstaAvatar"
+          href="https://instagram.com/ai_with_reze"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open @ai_with_reze on Instagram"
+          class="relative group shrink-0"
+        >
+          <img
+            src="assets/logo.jpg"
+            alt="ai with reze profile picture"
+            class="w-10 h-10 rounded-full object-cover border-2 border-flame/80 group-hover:border-flame group-hover:scale-105 transition shadow-md shadow-flame/20"
+          />
+          <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center ring-2 ring-obsidian">
+            <svg class="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </span>
+        </a>
+        <div class="leading-tight">
+          <button id="navBrandBtn" type="button" class="font-extrabold text-sm sm:text-base tracking-tight text-white hover:text-flame transition text-left focus:outline-none block">
+            ai with <span class="text-flame">reze</span>
+          </button>
+          <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-400 hover:text-flame transition hidden sm:inline-flex items-center gap-1">
+            <span>@ai_with_reze</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop Nav (Clean Single Line) -->
+      <nav class="hidden lg:flex items-center gap-0.5 text-xs xl:text-sm font-medium">
+        <button data-nav="home" type="button" class="nav-link inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span>Home</span>
+        </button>
+        <button data-nav="github" type="button" class="nav-link px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">GitHub Repos</button>
+        <button data-nav="skills" type="button" class="nav-link px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">Skill Files</button>
+        <button data-nav="claude-skill" type="button" class="nav-link px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">Claude Skill</button>
+        <button data-nav="reel-pack" type="button" class="nav-link inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-white/5 transition">
+          <span>AI Reel Pack</span>
+          <span class="px-1.5 py-0.5 rounded bg-flame text-white text-[10px] font-bold">₹99</span>
+        </button>
+        <button data-nav="help" type="button" class="nav-link px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">Help Desk</button>
+        <button data-nav="about" type="button" class="nav-link px-2.5 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">About</button>
+      </nav>
+
+      <!-- Auth & Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="authDesktopArea" class="flex items-center gap-2">
+          <button id="openLoginBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-200 border border-borderDark hover:border-zinc-500 hover:bg-white/5 transition">Log in</button>
+          <button id="openSignupBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-flame hover:bg-flameHover transition shadow-sm shadow-flame/20">Sign up</button>
+        </div>
+        <div id="userLoggedArea" class="hidden items-center gap-2">
+          <span id="userBadgeName" class="text-xs font-medium text-zinc-200 bg-card border border-borderDark px-3 py-1.5 rounded-full"></span>
+          <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-borderDark hover:bg-white/5 transition">Log out</button>
+        </div>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-lg border border-borderDark text-zinc-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-borderDark bg-surface px-4 py-3 space-y-1">
+      <button data-nav="home" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/5">Home (All Sections)</button>
+      <button data-nav="github" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">GitHub Repos &amp; Links</button>
+      <button data-nav="skills" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">Skill Files &amp; Prompts</button>
+      <button data-nav="claude-skill" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">Claude Skill</button>
+      <button data-nav="reel-pack" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-bold text-flame hover:bg-white/5">AI Reel Pack (₹99)</button>
+      <button data-nav="help" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">Help Desk (WhatsApp / Gmail)</button>
+      <button data-nav="dm-flow" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">DM Keyword Links</button>
+      <button data-nav="about" type="button" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">About &amp; Contact</button>
+      <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-flame hover:bg-white/5">Instagram @ai_with_reze ↗</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appRoot" class="flex-1 w-full">
+
+    <!-- ==================== VIEW 1: HOME DIRECTORY ==================== -->
+    <section id="viewHome" class="hero-glow">
+      <!-- Centered Hero -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
+        <!-- Clickable Creator Profile Pill -> Instagram -->
+        <a
+          href="https://instagram.com/ai_with_reze"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-card border border-borderDark hover:border-flame/60 text-xs font-medium text-zinc-200 mb-5 transition group"
+        >
+          <img src="assets/logo.jpg" alt="ai with reze" class="w-6 h-6 rounded-full object-cover border border-flame/70" />
+          <span><strong class="text-white">ai with reze</strong> • @ai_with_reze</span>
+          <span class="text-flame group-hover:translate-x-0.5 transition">Follow on Instagram ↗</span>
+        </a>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12] mb-4">
+          GitHub Repos, <span class="text-flame">Skill Files &amp; Prompts</span>,<br class="hidden sm:block" /> and Free AI Reels
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto mb-7">
+          Browse curated open-source <strong class="text-zinc-200">GitHub repositories</strong>, visual <strong class="text-zinc-200">SKILL.md &amp; AI prompts</strong>, the <strong class="text-zinc-200">AI Reel Pack</strong>, or search any Instagram <strong class="text-zinc-200">DM Keyword</strong> to jump directly to its link.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-2xl mx-auto">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-zinc-400">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </div>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search GitHub repos, prompts, or DM keywords (Ollama, STUDY, AGENT, WhisperX)..."
+            class="w-full pl-12 pr-24 py-3.5 rounded-xl bg-surface border border-borderDark text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none focus:border-flame focus:ring-2 focus:ring-flame/25 transition"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-2 right-2 px-3 rounded-lg bg-card border border-borderDark text-xs font-medium text-zinc-300 hover:text-white hover:border-zinc-500 transition">Clear</button>
+        </div>
+
+        <!-- Quick DM Keyword Pills -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="text-zinc-500">Popular DM Keywords:</span>
+          <button type="button" data-quick-kw="FREE" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">FREE</button>
+          <button type="button" data-quick-kw="STUDY" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">STUDY</button>
+          <button type="button" data-quick-kw="WEBSITE" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">WEBSITE</button>
+          <button type="button" data-quick-kw="AGENT" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">AGENT</button>
+          <button type="button" data-quick-kw="API" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">API</button>
+          <button type="button" data-quick-kw="YOUTUBE" class="quick-kw px-2.5 py-1 rounded-full bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-flame transition">YOUTUBE</button>
+        </div>
+      </div>
+
+      <!-- 4 Main Section Hubs (GitHub Repos, Skill Files & Prompts, Claude Skill, AI Reel Pack) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <button id="hubGithubBtn" type="button" class="card-hover text-left p-5 rounded-2xl bg-card border border-borderDark flex flex-col justify-between gap-3 group">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-surface border border-borderDark group-hover:border-flame/60 flex items-center justify-center text-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </div>
+              <span id="hubGithubCount" class="px-2.5 py-0.5 rounded-full bg-flame/15 text-flame text-[11px] font-bold">18</span>
+            </div>
+            <div>
+              <h2 class="font-bold text-white text-sm sm:text-base group-hover:text-flame transition">GitHub Repos &amp; Links</h2>
+              <p class="text-xs text-zinc-400 mt-1">Open-source repos with highlighted tool tags.</p>
+            </div>
+          </button>
+
+          <button id="hubSkillsBtn" type="button" class="card-hover text-left p-5 rounded-2xl bg-card border border-borderDark flex flex-col justify-between gap-3 group">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-surface border border-borderDark group-hover:border-flame/60 flex items-center justify-center text-flame">
+                <i data-lucide="file-code-2" class="w-5 h-5"></i>
+              </div>
+              <span id="hubSkillsCount" class="px-2.5 py-0.5 rounded-full bg-flame/15 text-flame text-[11px] font-bold">5</span>
+            </div>
+            <div>
+              <h2 class="font-bold text-white text-sm sm:text-base group-hover:text-flame transition">Skill Files &amp; Prompts</h2>
+              <p class="text-xs text-zinc-400 mt-1">Visual output previews + copyable prompts.</p>
+            </div>
+          </button>
+
+          <button id="hubClaudeSkillBtn" type="button" class="card-hover text-left p-5 rounded-2xl bg-card border border-borderDark flex flex-col justify-between gap-3 group">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-surface border border-borderDark group-hover:border-flame/60 flex items-center justify-center text-amber-400">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 text-[11px] font-semibold">Soon</span>
+            </div>
+            <div>
+              <h2 class="font-bold text-white text-sm sm:text-base group-hover:text-flame transition">Claude Skill</h2>
+              <p class="text-xs text-zinc-400 mt-1">Dedicated hub for curated Claude skills.</p>
+            </div>
+          </button>
+
+          <button id="hubReelPackBtn" type="button" class="card-hover text-left p-5 rounded-2xl bg-gradient-to-br from-card to-flame/15 border border-flame/50 flex flex-col justify-between gap-3 group">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-flame/20 border border-flame/40 flex items-center justify-center text-flame">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-flame text-white text-[11px] font-extrabold">₹99</span>
+            </div>
+            <div>
+              <h2 class="font-bold text-white text-sm sm:text-base group-hover:text-flame transition">AI Reel Pack</h2>
+              <p class="text-xs text-zinc-300 mt-1">Ready-to-post viral AI reels creator bundle.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Category Chips + Controls -->
+        <div id="homeReelsAnchor" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 border-y border-borderDark/70">
+          <div id="categoryChips" class="flex flex-wrap items-center gap-2"></div>
+
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button id="toggleSavedOnlyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-card border border-borderDark text-zinc-300 hover:border-flame hover:text-white transition">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+              <span>Saved (<span id="savedCountBadge">0</span>)</span>
+            </button>
+            <select id="sortSelect" aria-label="Sort reels" class="px-3 py-1.5 rounded-full text-xs font-medium bg-card border border-borderDark text-zinc-200 focus:outline-none focus:border-flame">
+              <option value="featured">Featured First</option>
+              <option value="keyword">Keyword (A-Z)</option>
+              <option value="duration">Shortest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Top AdSense Slot Placeholder -->
+        <div class="mt-6 rounded-xl border border-dashed border-borderDark ad-slot px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Ad Slot</span>
+            <span class="text-xs text-zinc-400">Responsive Leaderboard (728×90 Desktop / 320×100 Mobile) — Ready for Google AdSense after connecting your custom domain</span>
+          </div>
+          <span class="text-[11px] font-mono text-zinc-500">#ad-home-top</span>
+        </div>
+
+        <!-- Results Count -->
+        <div class="mt-6 mb-4 flex items-center justify-between">
+          <h2 id="gridHeading" class="text-base sm:text-lg font-bold text-white">All Reels &amp; Free AI Links (11)</h2>
+          <button id="hubReelsBtn" type="button" class="text-xs text-flame hover:underline font-medium">View DM Keyword Table →</button>
+        </div>
+
+        <!-- Reels Cards Grid -->
+        <div id="reelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden py-16 text-center rounded-2xl bg-surface border border-borderDark">
+          <div class="w-12 h-12 rounded-full bg-card border border-borderDark flex items-center justify-center mx-auto mb-3 text-flame">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1">No matching reels found</h3>
+          <p class="text-sm text-zinc-400 mb-4">Try a different keyword or reset your active filters.</p>
+          <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-lg bg-flame hover:bg-flameHover text-white text-xs font-semibold transition">Reset All Filters</button>
+        </div>
+
+        <!-- Home Preview: Featured Skill Files & Prompts (with Visual Preview Images) -->
+        <div class="mt-12 pt-8 border-t border-borderDark">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Skill Files &amp; Visual AI Prompts</h2>
+              <p class="text-xs sm:text-sm text-zinc-400">See what each prompt generates, then copy or download the <code class="text-zinc-300">.md</code> skill file.</p>
+            </div>
+            <button id="homeSeeAllSkillsBtn" type="button" class="text-xs font-semibold text-flame hover:underline shrink-0">View All Skill Files →</button>
+          </div>
+          <div id="homeSkillsPreviewGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Home AI Reel Pack Promo Card (₹99, NO reel count mentioned!) -->
+        <div class="mt-12 rounded-2xl border border-flame/45 bg-gradient-to-br from-card via-surface to-flame/15 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-flame/15 border border-flame/35 text-flame text-xs font-bold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>AI REEL PACK • CREATOR BUNDLE</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">Unlock the Complete AI Reel Pack for ₹99</h3>
+            <p class="text-sm text-zinc-300">
+              Ready-to-post vertical AI reels with clean hooks, crisp visuals, and studio sound design — instant creator access for a one-time price of <strong class="text-white">₹99</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button id="homeClientCtaBtn" type="button" class="px-5 py-3 rounded-xl bg-flame hover:bg-flameHover text-white text-sm font-bold transition shadow-lg shadow-flame/25">View AI Reel Pack — ₹99</button>
+            <button data-nav="help" type="button" class="px-5 py-3 rounded-xl bg-card border border-borderDark hover:border-zinc-500 text-zinc-200 text-sm font-semibold transition">Need Help?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: REEL DETAIL PAGE (#/reel/:slug) ==================== -->
+    <section id="viewReelDetail" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Top Bar: Prominent Home Button + Shareable DM Link -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <button id="backToHomeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit shadow-sm">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home — Browse All Sections &amp; Categories</span>
+        </button>
+
+        <div class="flex items-center gap-2 bg-card border border-borderDark rounded-xl px-3 py-1.5 max-w-full">
+          <span class="text-[11px] text-zinc-400 shrink-0">DM Direct URL:</span>
+          <code id="detailUrlCode" class="text-xs text-flame font-mono truncate max-w-[200px] sm:max-w-xs"></code>
+          <button id="copyDetailUrlBtn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-flame/15 hover:bg-flame text-flame hover:text-white text-xs font-semibold transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail Main Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left: 9:16 Reel Video Preview -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[340px] rounded-2xl overflow-hidden border border-borderDark bg-surface shadow-2xl relative">
+            <div class="relative aspect-[9/16] bg-black overflow-hidden">
+              <img id="detailThumbImg" src="" alt="Reel tool showcase thumbnail" class="w-full h-full object-cover" />
+              <div id="detailPlayOverlay" class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/30 flex flex-col justify-between p-4">
+                <div class="flex items-center justify-between">
+                  <span id="detailKeywordPill" class="px-3 py-1 rounded-full bg-flame text-white text-xs font-extrabold tracking-wide shadow"></span>
+                  <span id="detailDurationPill" class="px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-white text-xs font-mono"></span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <button id="detailPlayBtn" type="button" class="w-16 h-16 rounded-full bg-flame/95 hover:bg-flameHover text-white flex items-center justify-center shadow-xl shadow-flame/40 transition transform hover:scale-105">
+                    <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                  </button>
+                  <span class="text-xs font-medium text-zinc-200 bg-black/60 px-3 py-1 rounded-full">Preview Reel Video</span>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-zinc-200">
+                  <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-flame transition">@ai_with_reze</a>
+                  <span id="detailVideoFileLabel" class="font-mono text-[11px] text-zinc-400"></span>
+                </div>
+              </div>
+
+              <!-- Interactive Preview Simulation Banner -->
+              <div id="detailPlayingPanel" class="hidden absolute inset-0 bg-obsidian/95 p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-flame">
+                    <span class="w-2 h-2 rounded-full bg-flame animate-ping"></span>
+                    Lazy-Load Video Ready
+                  </span>
+                  <button id="detailStopPlayBtn" type="button" class="p-1.5 rounded-lg bg-card border border-borderDark text-zinc-300 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="text-center space-y-3 my-auto">
+                  <div class="w-14 h-14 rounded-2xl bg-flame/15 border border-flame/30 text-flame flex items-center justify-center mx-auto">
+                    <i data-lucide="film" class="w-7 h-7"></i>
+                  </div>
+                  <h4 id="detailPlayingTitle" class="text-base font-bold text-white"></h4>
+                  <p class="text-xs text-zinc-400 leading-relaxed">
+                    In the deployed GitHub Pages package, your real <code id="detailPlayingFile" class="text-flame"></code> video streams here with lazy loading (<code class="text-zinc-300">preload="none"</code>).
+                  </p>
+                  <div class="w-full bg-card rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-flame h-full w-2/3 rounded-full"></div>
+                  </div>
+                </div>
+                <button id="detailBackToPosterBtn" type="button" class="w-full py-2.5 rounded-xl bg-card border border-borderDark text-xs font-semibold text-zinc-200 hover:border-flame transition">Back to Thumbnail</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Auto-Focused GitHub Links Section, Tool Details, Steps & Ad Slot -->
+        <div class="lg:col-span-7 space-y-5">
+          <div id="detailGithubSection" class="rounded-2xl bg-card border border-flame/50 p-6 space-y-5 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  DM Link Matched • Direct GitHub &amp; Tool Links
+                </span>
+                <span id="detailCategoryBadge" class="px-3 py-1 rounded-full bg-flame/15 border border-flame/30 text-flame text-xs font-semibold"></span>
+              </div>
+              <button id="detailBookmarkBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderDark text-xs font-medium text-zinc-300 hover:border-flame transition">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                <span id="detailBookmarkText">Save Tool</span>
+              </button>
+            </div>
+
+            <div>
+              <h1 id="detailTitle" class="text-2xl sm:text-3xl font-black text-white leading-tight mb-2"></h1>
+              <p id="detailDescription" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Main Tool / GitHub CTA Box -->
+            <div class="rounded-xl bg-surface border border-flame/45 p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div id="detailPlatformIcon" class="w-9 h-9 rounded-lg bg-card border border-borderDark flex items-center justify-center text-white shrink-0"></div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider font-bold text-flame">Primary GitHub / Tool Link</div>
+                    <div id="detailToolName" class="text-base sm:text-lg font-bold text-white"></div>
+                  </div>
+                </div>
+                <span id="detailLinkType" class="px-2.5 py-1 rounded-md bg-card border border-borderDark text-[11px] font-mono text-zinc-300 shrink-0"></span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <a id="detailPrimaryLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm transition shadow-lg shadow-flame/25">
+                  <span id="detailPrimaryBtnIcon" class="inline-flex items-center"></span>
+                  <span id="detailPrimaryBtnLabel">Open on GitHub</span>
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button id="detailCopyToolLinkBtn" type="button" class="px-4 py-3.5 rounded-xl bg-card border border-borderDark hover:border-zinc-500 text-zinc-200 text-sm font-semibold inline-flex items-center justify-center gap-2 transition">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                  <span>Copy Link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- All Tools & GitHub Repos Featured in This Reel (Highlighted Tag Above + Tool Name Below) -->
+            <div>
+              <h3 class="text-sm font-bold text-white mb-2.5">All GitHub Repos &amp; Tools in This Reel</h3>
+              <div id="detailToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Quick Steps -->
+            <div>
+              <h3 class="text-sm font-bold text-white mb-2.5">Quick Setup Guide</h3>
+              <ol id="detailStepsList" class="space-y-2 text-sm text-zinc-300"></ol>
+            </div>
+          </div>
+
+          <!-- Detail Page AdSense Slot Placeholder -->
+          <div class="rounded-xl border border-dashed border-borderDark ad-slot p-5 text-center space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Ad Slot • In-Content</span>
+            <p class="text-xs text-zinc-400">336×280 / Responsive Google AdSense Unit — High-visibility placement right below the GitHub links</p>
+            <div class="text-[11px] font-mono text-zinc-500">#ad-reel-detail-mid</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Reels -->
+      <div class="mt-12 pt-8 border-t border-borderDark">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-bold text-white">Explore More Free AI Reels</h2>
+          <button id="relatedSeeAllBtn" type="button" class="text-xs font-semibold text-flame hover:underline">Browse All 11 Reels →</button>
+        </div>
+        <div id="relatedReelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GITHUB REPOS HUB (#/github) ==================== -->
+    <section id="viewGithub" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home — All Sections</span>
+        </button>
+        <input id="githubSearchInput" type="text" placeholder="Filter GitHub repos (Offline AI, Ollama, WhisperX, Claude)..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-flame" />
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-borderDark text-white text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>Open-Source Directory</span>
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white">GitHub Repositories &amp; Direct Links</h1>
+        <p class="text-sm text-zinc-400">Every open-source GitHub repository featured across <strong class="text-zinc-200">ai with reze</strong> reels — highlighted by capability so you can spot the exact tool fast.</p>
+      </div>
+
+      <div id="githubReposGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: SKILL FILES & PROMPTS HUB (#/skills) ==================== -->
+    <section id="viewSkills" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home — All Sections</span>
+        </button>
+        <input id="skillsSearchInput" type="text" placeholder="Search skill files or prompts (Claude, Study, Website)..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-flame" />
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-flame/15 border border-flame/30 text-flame text-xs font-semibold">Visual Previews + SKILL.md</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white">Skill Files &amp; AI Prompts Library</h1>
+        <p class="text-sm text-zinc-400">Each prompt includes a visual preview showing what it produces — copy in one click or download the <code class="text-zinc-200">.md</code> file.</p>
+      </div>
+
+      <div id="skillsListGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: CLAUDE SKILL (EMPTY SECTION) (#/claude-skill) ==================== -->
+    <section id="viewClaudeSkill" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home — All Sections</span>
+      </button>
+
+      <div class="rounded-2xl bg-card border border-dashed border-borderDark p-12 sm:p-16 text-center space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-surface border border-borderDark flex items-center justify-center mx-auto text-flame">
+          <i data-lucide="cpu" class="w-8 h-8"></i>
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-flame/15 border border-flame/30 text-flame text-xs font-bold uppercase tracking-wider">Claude Skill</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Claude Skill</h1>
+        <p class="text-sm text-zinc-400 max-w-md mx-auto">
+          This section is currently empty. New Claude Skills will be added here soon.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: AI REEL PACK (₹99 BUNDLE — NO REEL COUNT!) (#/reel-pack) ==================== -->
+    <section id="viewReelPack" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home — All Sections</span>
+      </button>
+
+      <div class="rounded-3xl bg-gradient-to-br from-card via-surface to-flame/15 border-2 border-flame/60 p-7 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-flame text-white text-xs font-extrabold tracking-wide">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span>AI REEL PACK • CREATOR BUNDLE</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              AI Reel Pack — Ready-to-Post Viral Creator Bundle
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Launch and grow your Instagram Reels or YouTube Shorts page faster with a curated bundle of high-retention AI reels — crafted with punchy hooks, kinetic visuals, and clean audio.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-zinc-200 pt-1">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-flame shrink-0"></i> Ready-to-post 9:16 vertical HD exports</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-flame shrink-0"></i> Clean visuals with zero third-party watermarks</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-flame shrink-0"></i> Designed for Instagram Reels &amp; YouTube Shorts growth</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-flame shrink-0"></i> Direct creator support via WhatsApp &amp; Instagram</li>
+            </ul>
+          </div>
+
+          <div class="w-full md:w-72 rounded-2xl bg-obsidian/90 border border-borderDark p-6 text-center space-y-4 shrink-0">
+            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">One-Time Bundle Access</div>
+            <div class="flex items-baseline justify-center gap-1.5">
+              <span class="text-5xl font-black text-white">₹99</span>
+              <span class="text-xs text-zinc-400">only</span>
+            </div>
+            <button id="buyReelPackBtn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-flame hover:bg-flameHover text-white font-extrabold text-sm transition shadow-lg shadow-flame/30">
+              Get AI Reel Pack — ₹99 →
+            </button>
+            <p class="text-[11px] text-zinc-400">
+              Instant notification to <strong class="text-zinc-200">@ai_with_reze</strong> via Gmail &amp; WhatsApp for fast delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: HELP DESK (#/help) ==================== -->
+    <section id="viewHelp" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home — All Sections</span>
+      </button>
+
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">Direct Creator Support</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white">Help Desk &amp; Quick Support</h1>
+        <p class="text-sm sm:text-base text-zinc-400">Stuck setting up a GitHub repo, missing a link, or need help with the AI Reel Pack? Submit your issue below and it goes straight to my Gmail or WhatsApp.</p>
+      </div>
+
+      <!-- Direct Support Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="https://wa.me/918745921272?text=Hi%20ai%20with%20reze%2C%20I%20need%20help%20with%20your%20website." target="_blank" rel="noopener noreferrer" class="card-hover p-5 rounded-2xl bg-card border border-emerald-500/35 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-emerald-400 font-semibold">WhatsApp Help</div>
+            <div class="font-bold text-white text-sm truncate">+91 8745921272 ↗</div>
+          </div>
+        </a>
+
+        <a href="mailto:fk30022310@gmail.com?subject=Help%20Request%20-%20ai%20with%20reze" class="card-hover p-5 rounded-2xl bg-card border border-flame/35 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-flame/15 border border-flame/35 text-flame flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-flame font-semibold">Gmail Support</div>
+            <div class="font-bold text-white text-sm truncate">fk30022310@gmail.com ↗</div>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="card-hover p-5 rounded-2xl bg-card border border-borderDark flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-500/35 text-pink-400 flex items-center justify-center shrink-0">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-pink-400 font-semibold">Instagram DM</div>
+            <div class="font-bold text-white text-sm truncate">@ai_with_reze ↗</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Problem Submission Form -->
+      <div class="rounded-2xl bg-card border border-borderDark p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-1">Describe Your Problem</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mb-5">Fill out your question and choose whether to send it directly to my Gmail (<code class="text-zinc-200">fk30022310@gmail.com</code>) or open it pre-filled on WhatsApp (<code class="text-zinc-200">+91 8745921272</code>).</p>
+
+        <form id="helpDeskForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="helpName" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Name</label>
+            <input id="helpName" type="text" required placeholder="e.g. Rohan Kumar" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+          </div>
+          <div>
+            <label for="helpContact" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Email / Instagram / WhatsApp</label>
+            <input id="helpContact" type="text" required placeholder="e.g. @username or you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="helpTopic" class="block text-xs font-medium text-zinc-300 mb-1.5">Topic</label>
+            <select id="helpTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame">
+              <option value="GitHub Repo / Tool Setup">GitHub Repo / Tool Setup Help</option>
+              <option value="Broken or Missing Link">Broken or Missing Reel Link</option>
+              <option value="AI Reel Pack (Rs 99)">AI Reel Pack (₹99) Inquiry</option>
+              <option value="Skill File / Prompt Question">Skill File / Prompt Question</option>
+              <option value="Other">Other Question</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="helpMessage" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Problem / Question</label>
+            <textarea id="helpMessage" rows="4" required placeholder="Explain what you need help with..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-lg shadow-flame/25">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Send to Gmail</span>
+            </button>
+            <button id="helpSendWhatsappBtn" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Send on WhatsApp ↗</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: DM KEYWORD LINKS CHEAT SHEET (#/dm-flow) ==================== -->
+    <section id="viewDmFlow" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home — All Sections</span>
+      </button>
+
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-flame/15 border border-flame/30 text-flame text-xs font-semibold">Instagram Auto-DM Ready</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white">DM Keyword &amp; Auto-Jump Reel URLs</h1>
+        <p class="text-sm sm:text-base text-zinc-400">
+          Paste these direct URLs into your Instagram Auto-DM / ManyChat triggers. Clicking a link jumps the visitor straight to that reel's GitHub links section, with a prominent Home button to explore the rest of the site.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-card border border-borderDark overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-surface border-b border-borderDark text-xs uppercase text-zinc-400">
+              <tr>
+                <th class="px-4 py-3">DM Keyword</th>
+                <th class="px-4 py-3">Reel &amp; Tools</th>
+                <th class="px-4 py-3">Direct DM Route</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dmTableBody" class="divide-y divide-borderDark/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: ABOUT & CONTACT (#/about) ==================== -->
+    <section id="viewAbout" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <button data-nav="home" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-flame/50 hover:bg-flame text-white text-xs sm:text-sm font-bold transition w-fit">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home — All Sections</span>
+      </button>
+
+      <!-- Brand Banner -->
+      <div class="rounded-2xl overflow-hidden border border-borderDark bg-card">
+        <img src="assets/banner.jpg" alt="ai with reze Banner" class="w-full max-h-72 object-cover" />
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" title="Open @ai_with_reze on Instagram" class="shrink-0 group">
+            <img src="assets/logo.jpg" alt="ai with reze profile" class="w-16 h-16 rounded-full object-cover border-2 border-flame group-hover:scale-105 transition" />
+          </a>
+          <div class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-black text-white">ai with reze</h1>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Curating daily free AI tools, open-source GitHub repositories, downloadable skill files, and automation prompts for students and creators. Click the profile picture anytime to connect on Instagram.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social & Support Links Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-flame/40 hover:border-flame transition">
+          <div class="text-xs text-flame mb-1">Instagram • Main &amp; Client Work</div>
+          <div class="font-bold text-white">@ai_with_reze ↗</div>
+        </a>
+        <a href="https://wa.me/918745921272" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-emerald-500/35 hover:border-emerald-400 transition">
+          <div class="text-xs text-emerald-400 mb-1">WhatsApp Help Desk</div>
+          <div class="font-bold text-white">+91 8745921272 ↗</div>
+        </a>
+        <a href="mailto:fk30022310@gmail.com" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
+          <div class="text-xs text-zinc-400 mb-1">Support Email</div>
+          <div class="font-bold text-white">fk30022310@gmail.com ↗</div>
+        </a>
+        <a href="https://instagram.com/aitipsuser" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
+          <div class="text-xs text-zinc-400 mb-1">Instagram • Free AI Page</div>
+          <div class="font-bold text-white">@aitipsuser ↗</div>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
+          <div class="text-xs text-zinc-400 mb-1">YouTube Channel</div>
+          <div class="font-bold text-white">ai with reze ↗</div>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-card border border-borderDark hover:border-flame transition">
+          <div class="text-xs text-zinc-400 mb-1">YouTube Channel</div>
+          <div class="font-bold text-white">STREAMERS UNCUT ↗</div>
+        </a>
+      </div>
+
+      <!-- Simple Contact Form -->
+      <div class="rounded-2xl bg-card border border-borderDark p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-1">Contact &amp; Suggest a Free AI Tool</h2>
+        <p class="text-sm text-zinc-400 mb-5">Want to discuss a collaboration or submit a free GitHub repo or skill file? Drop a message below.</p>
+        <form id="contactForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contactName" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Name</label>
+            <input id="contactName" type="text" required placeholder="e.g. Alex Carter" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+          </div>
+          <div>
+            <label for="contactHandle" class="block text-xs font-medium text-zinc-300 mb-1.5">Email or Instagram Handle</label>
+            <input id="contactHandle" type="text" required placeholder="e.g. @username or you@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="contactMsg" class="block text-xs font-medium text-zinc-300 mb-1.5">Message</label>
+            <textarea id="contactMsg" rows="3" required placeholder="Share your project details or tool link..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm transition">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Quick-Help Button -->
+  <button id="floatingHelpBtn" type="button" class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-card border border-flame/60 hover:bg-flame text-white text-xs font-bold shadow-xl transition">
+    <i data-lucide="life-buoy" class="w-4 h-4"></i>
+    <span>Help Desk</span>
+  </button>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-borderDark bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 group">
+          <img src="assets/logo.jpg" alt="ai with reze" class="w-7 h-7 rounded-full object-cover border border-flame/70 group-hover:scale-105 transition" />
+          <span><strong class="text-zinc-200 group-hover:text-flame transition">ai with reze</strong> • @ai_with_reze</span>
+        </a>
+        <span class="hidden sm:inline text-zinc-600">|</span>
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/918745921272" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">WhatsApp: +91 8745921272</a>
+          <a href="mailto:fk30022310@gmail.com" class="text-zinc-300 hover:text-flame">fk30022310@gmail.com</a>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button data-nav="home" type="button" class="footer-nav hover:text-white transition">Home</button>
+        <button data-nav="github" type="button" class="footer-nav hover:text-white transition">GitHub Repos</button>
+        <button data-nav="skills" type="button" class="footer-nav hover:text-white transition">Skill Files</button>
+        <button data-nav="claude-skill" type="button" class="footer-nav hover:text-white transition">Claude Skill</button>
+        <button data-nav="reel-pack" type="button" class="footer-nav text-flame font-semibold hover:underline transition">AI Reel Pack (₹99)</button>
+        <button data-nav="help" type="button" class="footer-nav hover:text-white transition">Help Desk</button>
+        <button data-nav="dm-flow" type="button" class="footer-nav hover:text-white transition">DM Links</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Reel Pack (₹99) Interest & Instant Owner Alert Modal -->
+  <div id="reelPackModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-card border border-flame/50 p-6 relative shadow-2xl space-y-4">
+      <button id="closeReelPackModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-flame/15 border border-flame/35 text-flame text-[11px] font-bold">AI REEL PACK • ₹99</span>
+        <h3 class="text-xl font-black text-white">Unlock AI Reel Pack (₹99)</h3>
+        <p class="text-xs text-zinc-400">Enter your contact to get instant payment &amp; download details — or message directly on WhatsApp / Instagram for fastest access.</p>
+      </div>
+
+      <form id="reelPackLeadForm" class="space-y-3">
+        <div>
+          <label for="packLeadName" class="block text-xs font-medium text-zinc-300 mb-1">Your Name</label>
+          <input id="packLeadName" type="text" required placeholder="e.g. Aryan Singh" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+        </div>
+        <div>
+          <label for="packLeadContact" class="block text-xs font-medium text-zinc-300 mb-1">WhatsApp Number, Instagram, or Email</label>
+          <input id="packLeadContact" type="text" required placeholder="e.g. @yourhandle or phone/email" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm transition shadow-lg shadow-flame/25">Request Instant Access (Notifies Gmail)</button>
+      </form>
+
+      <div class="pt-3 border-t border-borderDark grid grid-cols-2 gap-2.5">
+        <a href="https://wa.me/918745921272?text=Hi%20ai%20with%20reze!%20I%20want%20to%20get%20the%20Rs%2099%20AI%20Reel%20Pack." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition">WhatsApp Now ↗</a>
+        <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-surface border border-borderDark hover:border-flame text-zinc-200 text-xs font-bold text-center transition">DM Instagram ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Log in / Sign up — Supabase/Firebase Ready UI) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-card border border-borderDark p-6 relative shadow-2xl">
+      <button id="closeAuthModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-2 mb-5">
+        <button id="tabLoginBtn" type="button" class="flex-1 py-2 rounded-lg text-sm font-bold bg-flame text-white transition">Log in</button>
+        <button id="tabSignupBtn" type="button" class="flex-1 py-2 rounded-lg text-sm font-bold bg-surface text-zinc-400 hover:text-white transition">Sign up</button>
+      </div>
+
+      <h3 id="authModalTitle" class="text-lg font-extrabold text-white mb-1">Welcome back</h3>
+      <p class="text-xs text-zinc-400 mb-4">Sign in to bookmark your favorite free AI tools, GitHub repos, and prompts (Supabase / Firebase Auth ready).</p>
+
+      <form id="authForm" class="space-y-3.5">
+        <div id="authNameField" class="hidden">
+          <label for="authNameInput" class="block text-xs font-medium text-zinc-300 mb-1">Full Name</label>
+          <input id="authNameInput" type="text" placeholder="e.g. Alex Carter" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+        </div>
+        <div>
+          <label for="authEmailInput" class="block text-xs font-medium text-zinc-300 mb-1">Email</label>
+          <input id="authEmailInput" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+        </div>
+        <div>
+          <label for="authPassInput" class="block text-xs font-medium text-zinc-300 mb-1">Password</label>
+          <input id="authPassInput" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderDark text-sm text-white focus:outline-none focus:border-flame" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-flame hover:bg-flameHover text-white font-bold text-sm transition">Log in</button>
+      </form>
+
+      <div class="mt-4 pt-4 border-t border-borderDark text-center">
+        <button id="googleDemoAuthBtn" type="button" class="w-full py-2.5 rounded-xl bg-surface border border-borderDark hover:border-zinc-500 text-zinc-200 text-xs font-semibold transition">Continue with Google (Demo Preview)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-card border border-flame/50 text-white text-xs sm:text-sm font-medium shadow-2xl">
+    <i data-lucide="check-circle" class="w-4 h-4 text-flame shrink-0"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="reels-data.js"></script>
+  <script src="skills-data.js"></script>
+  <script>
+    // ==================== OWNER SUPPORT & ALERT CONFIG ====================
+    const OWNER_EMAIL = 'fk30022310@gmail.com';
+    const OWNER_WHATSAPP = '918745921272';
+    const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/fk30022310@gmail.com';
+
+    // ==================== GITHUB & ICON SVGs ====================
+    const GITHUB_SVG = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
+    const GLOBE_SVG = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`;
+
+    const TAG_STYLES = {
+      amber:   'bg-amber-400/15 text-amber-300 border-amber-400/40',
+      emerald: 'bg-emerald-400/15 text-emerald-300 border-emerald-400/40',
+      cyan:    'bg-cyan-400/15 text-cyan-300 border-cyan-400/40',
+      violet:  'bg-violet-400/15 text-violet-300 border-violet-400/40',
+      rose:    'bg-rose-400/15 text-rose-300 border-rose-400/40',
+      flame:   'bg-flame/20 text-orange-300 border-flame/50'
+    };
+
+    function isGithubUrl(url) {
+      return typeof url === 'string' && url.toLowerCase().includes('github.com');
+    }
+
+    async function sendOwnerEmailNotification(subject, payloadObj) {
+      try {
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: subject, _captcha: 'false', ...payloadObj })
+        });
+        return res.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    // ==================== REELS DATA (HIGHLIGHTED TAG ABOVE + TOOL NAME BELOW) ====================
+    const REELS_DATA = window.REELS_DATA || [];
+
+    // ==================== SKILL FILES & PROMPTS DATA (WITH VISUAL OUTPUT PREVIEW IMAGES) ====================
+    const SKILLS_DATA = window.SKILLS_DATA || [];
+
+    const CATEGORIES = ['All', 'Students', 'Creators', 'Coding', 'Website', 'Agent'];
+
+    // ==================== STATE ====================
+    let state = {
+      view: 'home',
+      activeSlug: null,
+      activeSkillSlug: null,
+      category: 'All',
+      search: '',
+      githubSearch: '',
+      skillsSearch: '',
+      sort: 'featured',
+      savedOnly: false,
+      savedIds: [],
+      user: null,
+      authMode: 'login'
+    };
+
+    try {
+      const savedRaw = localStorage.getItem('ai_with_reze_saved_ids');
+      if (savedRaw) state.savedIds = JSON.parse(savedRaw);
+      const userRaw = localStorage.getItem('ai_with_reze_demo_user');
+      if (userRaw) state.user = JSON.parse(userRaw);
+    } catch (_) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('ai_with_reze_saved_ids', JSON.stringify(state.savedIds));
+        if (state.user) localStorage.setItem('ai_with_reze_demo_user', JSON.stringify(state.user));
+        else localStorage.removeItem('ai_with_reze_demo_user');
+      } catch (_) {}
+    }
+
+    // ==================== HELPERS ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMessage');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch (_) { showToast('Could not copy — please select manually'); }
+      document.body.removeChild(ta);
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function getShareUrl(path) {
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? window.location.origin + window.location.pathname
+        : 'https://aiwithreze.in/';
+      return `${base}${path}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getAllGithubRepos() {
+      const seen = new Set();
+      const repos = [];
+      REELS_DATA.forEach(reel => {
+        (reel.tools || []).forEach(t => {
+          if (t.isGithub && !seen.has(t.url)) {
+            seen.add(t.url);
+            repos.push({
+              tag: t.tag,
+              name: t.name,
+              tone: t.tone || 'amber',
+              repo: t.repo || t.url.replace('https://github.com/', ''),
+              url: t.url,
+              category: reel.category,
+              keyword: reel.keyword,
+              reelSlug: reel.slug,
+              reelTitle: reel.title
+            });
+          }
+        });
+      });
+      return repos;
+    }
+
+    // ==================== ROUTING ====================
+    function navigate(hashPath) {
+      window.location.hash = hashPath;
+    }
+
+    function syncFromHash() {
+      const hash = window.location.hash || '#/';
+      state.activeSkillSlug = null;
+
+      if (hash.startsWith('#/reel/')) {
+        const slug = hash.replace('#/reel/', '').split('?')[0].split('#')[0];
+        const found = REELS_DATA.find(r => r.slug === slug);
+        if (found) {
+          state.view = 'reel';
+          state.activeSlug = slug;
+        } else {
+          state.view = 'home';
+          state.activeSlug = null;
+        }
+      } else if (hash.startsWith('#/github')) {
+        state.view = 'github';
+      } else if (hash.startsWith('#/skills')) {
+        state.view = 'skills';
+        const parts = hash.replace('#/skills', '').split('/').filter(Boolean);
+        if (parts.length > 0) state.activeSkillSlug = parts[0];
+      } else if (hash === '#/claude-skill') {
+        state.view = 'claude-skill';
+      } else if (hash === '#/reel-pack' || hash === '#/client-work') {
+        state.view = 'reel-pack';
+      } else if (hash === '#/help') {
+        state.view = 'help';
+      } else if (hash === '#/dm-flow') {
+        state.view = 'dm-flow';
+      } else if (hash === '#/about') {
+        state.view = 'about';
+      } else {
+        state.view = 'home';
+        state.activeSlug = null;
+      }
+
+      renderAll();
+
+      if (state.view === 'reel') {
+        setTimeout(() => {
+          const ghBox = document.getElementById('detailGithubSection');
+          if (ghBox) {
+            ghBox.classList.remove('dm-focus-ring');
+            void ghBox.offsetWidth;
+            ghBox.classList.add('dm-focus-ring');
+            ghBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 80);
+      } else if (state.view === 'skills' && state.activeSkillSlug) {
+        setTimeout(() => {
+          const el = document.getElementById(`skill-card-${state.activeSkillSlug}`);
+          if (el) {
+            el.classList.add('dm-focus-ring');
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ==================== RENDERERS ====================
+    function renderAuthUI() {
+      const desktopAuth = document.getElementById('authDesktopArea');
+      const userArea = document.getElementById('userLoggedArea');
+      const badge = document.getElementById('userBadgeName');
+      if (state.user) {
+        desktopAuth.classList.add('hidden');
+        userArea.classList.remove('hidden');
+        userArea.classList.add('flex');
+        badge.textContent = state.user.name || state.user.email;
+      } else {
+        desktopAuth.classList.remove('hidden');
+        userArea.classList.add('hidden');
+        userArea.classList.remove('flex');
+      }
+    }
+
+    function renderNavHighlight() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const active = (target === state.view) || (target === 'home' && state.view === 'reel');
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-white', active);
+      });
+    }
+
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All' ? REELS_DATA.length : REELS_DATA.filter(r => r.category === cat).length;
+        const isActive = state.category === cat;
+        return `
+          <button type="button" data-cat="${cat}" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+            isActive
+              ? 'bg-flame text-white border-flame shadow-sm shadow-flame/30'
+              : 'bg-card text-zinc-300 border-borderDark hover:border-zinc-500 hover:text-white'
+          }">
+            ${cat} <span class="${isActive ? 'text-white/80' : 'text-zinc-500'} ml-0.5">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredReels() {
+      const q = state.search.trim().toLowerCase();
+      let list = REELS_DATA.filter(r => {
+        if (state.category !== 'All' && r.category !== state.category) return false;
+        if (state.savedOnly && !state.savedIds.includes(r.id)) return false;
+        if (q) {
+          const toolText = (r.tools || []).map(t => `${t.tag} ${t.name}`).join(' ');
+          const hay = `${r.title} ${r.keyword} ${r.shortDesc} ${r.category} ${r.toolName} ${toolText} ${r.slug}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'keyword') {
+        list = [...list].sort((a, b) => a.keyword.localeCompare(b.keyword));
+      } else if (state.sort === 'duration') {
+        list = [...list].sort((a, b) => a.durationSec - b.durationSec);
+      }
+      return list;
+    }
+
+    function buildReelCardHtml(reel) {
+      const isSaved = state.savedIds.includes(reel.id);
+      const hasGithub = isGithubUrl(reel.toolUrl) || (reel.tools || []).some(t => t.isGithub);
+      return `
+        <article class="card-hover rounded-2xl bg-card border border-borderDark overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] bg-black overflow-hidden cursor-pointer reel-open-trigger" data-slug="${reel.slug}">
+            <img src="${reel.thumb}" alt="${escapeHtml(reel.title)}" loading="lazy" class="w-full h-full object-cover object-center transition duration-300 hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25"></div>
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-flame text-white text-[11px] font-extrabold tracking-wide shadow">
+                DM: ${reel.keyword}
+              </span>
+              <button type="button" data-save-id="${reel.id}" aria-label="Save tool" class="save-card-btn p-1.5 rounded-full backdrop-blur-md border transition ${
+                isSaved
+                  ? 'bg-flame text-white border-flame'
+                  : 'bg-black/60 text-zinc-200 border-white/15 hover:border-flame'
+              }">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-black/75 border border-white/15 text-zinc-200 font-medium">${reel.category}</span>
+                ${hasGithub ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/80 border border-white/20 text-white font-semibold" title="Includes GitHub Link">${GITHUB_SVG}<span>GitHub</span></span>` : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-black/75 text-zinc-200 font-mono">${reel.duration}</span>
+            </div>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-white leading-snug mb-1.5 cursor-pointer hover:text-flame transition reel-open-trigger" data-slug="${reel.slug}">
+                ${escapeHtml(reel.title)}
+              </h3>
+              <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(reel.shortDesc)}</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-borderDark/70">
+              <button type="button" data-slug="${reel.slug}" class="reel-open-trigger flex-1 py-2 px-3 rounded-lg bg-flame hover:bg-flameHover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+                ${hasGithub ? GITHUB_SVG : GLOBE_SVG}
+                <span>Open Tool Link →</span>
+              </button>
+              <button type="button" data-copy-slug="${reel.slug}" title="Copy DM Link" class="copy-dm-btn p-2 rounded-lg bg-surface border border-borderDark hover:border-flame text-zinc-300 hover:text-flame transition">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildSkillCardHtml(skill, compact) {
+      return `
+        <article id="skill-card-${skill.slug}" class="card-hover rounded-2xl bg-card border border-borderDark overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Visual Output Preview Image -->
+            <div class="relative aspect-video bg-obsidian overflow-hidden border-b border-borderDark">
+              <img src="${skill.previewImg}" alt="${escapeHtml(skill.title)} visual preview" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-flame text-white text-[11px] font-bold shadow">${skill.badge}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-black/75 border border-white/15 text-zinc-200 text-[11px] font-medium">${skill.category}</span>
+              </div>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-black/75 text-amber-300 font-semibold">Visual Output Preview</span>
+                <span class="font-mono text-zinc-300 bg-black/70 px-2 py-0.5 rounded truncate max-w-[160px]">${skill.filename}</span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-3">
+              <h3 class="font-extrabold text-white text-base leading-snug">${escapeHtml(skill.title)}</h3>
+              <div class="p-3 rounded-xl bg-surface border border-flame/25 text-xs text-zinc-200 leading-relaxed">
+                <span class="font-bold text-amber-300 uppercase tracking-wider text-[10px] block mb-0.5">What This Prompt Creates</span>
+                ${escapeHtml(skill.whatItCreates)}
+              </div>
+              ${!compact ? `<pre class="p-3.5 rounded-xl bg-obsidian border border-borderDark text-[11px] font-mono text-zinc-300 whitespace-pre-wrap overflow-x-auto max-h-48">${escapeHtml(skill.prompt)}</pre>` : ''}
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex flex-wrap items-center gap-2 border-t border-borderDark/60">
+            <button type="button" data-copy-skill="${skill.id}" class="copy-skill-btn flex-1 py-2 px-3 rounded-lg bg-flame hover:bg-flameHover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Prompt</span>
+            </button>
+            <button type="button" data-dl-skill="${skill.id}" class="dl-skill-btn py-2 px-3 rounded-lg bg-surface border border-borderDark hover:border-flame text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>.md</span>
+            </button>
+            ${compact ? `<button type="button" data-open-skill="${skill.slug}" class="open-skill-btn py-2 px-3 rounded-lg bg-surface border border-borderDark hover:border-zinc-500 text-zinc-300 text-xs font-semibold transition">Open →</button>` : `<button type="button" data-copy-skill-url="${skill.slug}" class="copy-skill-url-btn py-2 px-3 rounded-lg bg-surface border border-borderDark hover:border-zinc-500 text-zinc-300 text-xs font-semibold transition">Copy Link</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      document.getElementById('hubGithubCount').textContent = String(getAllGithubRepos().length);
+      document.getElementById('hubSkillsCount').textContent = String(SKILLS_DATA.length);
+      renderCategoryChips();
+
+      const savedBadge = document.getElementById('savedCountBadge');
+      savedBadge.textContent = String(state.savedIds.length);
+      const savedBtn = document.getElementById('toggleSavedOnlyBtn');
+      savedBtn.classList.toggle('border-flame', state.savedOnly);
+      savedBtn.classList.toggle('text-flame', state.savedOnly);
+
+      const list = getFilteredReels();
+      const grid = document.getElementById('reelsGrid');
+      const empty = document.getElementById('emptyState');
+      const heading = document.getElementById('gridHeading');
+
+      heading.textContent = state.savedOnly
+        ? `Saved AI Tools (${list.length})`
+        : state.category === 'All'
+          ? `All Reels & Free AI Links (${list.length})`
+          : `${state.category} Reels (${list.length})`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(buildReelCardHtml).join('');
+      }
+
+      document.getElementById('homeSkillsPreviewGrid').innerHTML = SKILLS_DATA.slice(0, 3).map(s => buildSkillCardHtml(s, true)).join('');
+    }
+
+    function renderGithubHub() {
+      const q = state.githubSearch.trim().toLowerCase();
+      const repos = getAllGithubRepos().filter(r => {
+        if (!q) return true;
+        return `${r.tag} ${r.name} ${r.repo} ${r.category} ${r.keyword} ${r.reelTitle}`.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('githubReposGrid');
+      if (repos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center rounded-2xl bg-card border border-borderDark text-sm text-zinc-400">No GitHub repositories match "${escapeHtml(q)}".</div>`;
+        return;
+      }
+      grid.innerHTML = repos.map(r => {
+        const badgeCls = TAG_STYLES[r.tone] || TAG_STYLES.amber;
+        return `
+          <article class="card-hover rounded-2xl bg-card border border-borderDark p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 truncate">${GITHUB_SVG}<span class="truncate">${escapeHtml(r.repo)}</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-flame/15 text-flame text-[11px] font-bold shrink-0">DM: ${r.keyword}</span>
+              </div>
+
+              <!-- Highlighted Capability Tag ABOVE + Crisp Tool Name BELOW -->
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md border text-[11px] font-extrabold tracking-wider uppercase ${badgeCls}">
+                  ${escapeHtml(r.tag)}
+                </span>
+                <h3 class="font-black text-white text-xl tracking-tight leading-tight">${escapeHtml(r.name)}</h3>
+              </div>
+
+              <p class="text-xs text-zinc-400">Featured in: <button type="button" data-slug="${r.reelSlug}" class="reel-open-trigger text-zinc-200 hover:text-flame underline">${escapeHtml(r.reelTitle)}</button></p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-3 border-t border-borderDark/70">
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-lg bg-flame hover:bg-flameHover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+                ${GITHUB_SVG}
+                <span>Open on GitHub ↗</span>
+              </a>
+              <button type="button" data-slug="${r.reelSlug}" class="reel-open-trigger py-2.5 px-3 rounded-lg bg-surface border border-borderDark hover:border-flame text-zinc-200 text-xs font-semibold transition">Reel</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSkillsHub() {
+      const q = state.skillsSearch.trim().toLowerCase();
+      const items = SKILLS_DATA.filter(s => {
+        if (!q) return true;
+        return `${s.title} ${s.whatItCreates} ${s.description} ${s.category} ${s.filename} ${s.prompt}`.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('skillsListGrid');
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center rounded-2xl bg-card border border-borderDark text-sm text-zinc-400">No skill files or prompts match "${escapeHtml(q)}".</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(s => buildSkillCardHtml(s, false)).join('');
+    }
+
+    function renderReelDetail() {
+      const reel = REELS_DATA.find(r => r.slug === state.activeSlug);
+      if (!reel) return;
+
+      const primaryIsGh = isGithubUrl(reel.toolUrl);
+      document.getElementById('detailUrlCode').textContent = `#/reel/${reel.slug}`;
+      document.getElementById('detailThumbImg').src = reel.thumb;
+      document.getElementById('detailThumbImg').alt = reel.title;
+      document.getElementById('detailKeywordPill').textContent = `DM: ${reel.keyword}`;
+      document.getElementById('detailDurationPill').textContent = reel.duration;
+      document.getElementById('detailVideoFileLabel').textContent = reel.videoFile;
+      document.getElementById('detailPlayingTitle').textContent = reel.title;
+      document.getElementById('detailPlayingFile').textContent = `videos/${reel.videoFile}`;
+      document.getElementById('detailPlayingPanel').classList.add('hidden');
+
+      document.getElementById('detailCategoryBadge').textContent = reel.category;
+      document.getElementById('detailTitle').textContent = reel.title;
+      document.getElementById('detailDescription').textContent = reel.shortDesc;
+      document.getElementById('detailToolName').textContent = reel.toolName;
+      document.getElementById('detailLinkType').textContent = reel.linkType;
+      document.getElementById('detailPrimaryLink').href = reel.toolUrl;
+      document.getElementById('detailPlatformIcon').innerHTML = primaryIsGh ? GITHUB_SVG : GLOBE_SVG;
+      document.getElementById('detailPrimaryBtnIcon').innerHTML = primaryIsGh ? GITHUB_SVG : GLOBE_SVG;
+      document.getElementById('detailPrimaryBtnLabel').textContent = primaryIsGh ? 'Open on GitHub' : 'Open Tool Website';
+
+      // Highlighted Capability Tag ABOVE + Tool Name BELOW inside Reel Detail too
+      const toolsGrid = document.getElementById('detailToolsGrid');
+      toolsGrid.innerHTML = (reel.tools || []).map(t => {
+        const badgeCls = TAG_STYLES[t.tone] || TAG_STYLES.amber;
+        return `
+          <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2.5 p-3.5 rounded-xl bg-surface border border-borderDark hover:border-flame transition group">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded border text-[10px] font-extrabold tracking-wider uppercase ${badgeCls}">
+                ${escapeHtml(t.tag)}
+              </span>
+              <div class="flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-flame transition truncate">
+                <span class="${t.isGithub ? 'text-white' : 'text-flame'}">${t.isGithub ? GITHUB_SVG : GLOBE_SVG}</span>
+                <span class="truncate">${escapeHtml(t.name)}</span>
+              </div>
+            </div>
+            <span class="text-zinc-500 group-hover:text-flame shrink-0 font-bold">↗</span>
+          </a>
+        `;
+      }).join('');
+
+      const isSaved = state.savedIds.includes(reel.id);
+      const bmBtn = document.getElementById('detailBookmarkBtn');
+      const bmText = document.getElementById('detailBookmarkText');
+      bmText.textContent = isSaved ? 'Saved' : 'Save Tool';
+      bmBtn.classList.toggle('border-flame', isSaved);
+      bmBtn.classList.toggle('text-flame', isSaved);
+
+      const stepsEl = document.getElementById('detailStepsList');
+      stepsEl.innerHTML = reel.steps.map((step, i) => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-flame/15 border border-flame/35 text-flame text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span>${escapeHtml(step)}</span>
+        </li>
+      `).join('');
+
+      const related = [
+        ...REELS_DATA.filter(r => r.slug !== reel.slug && r.category === reel.category),
+        ...REELS_DATA.filter(r => r.slug !== reel.slug && r.category !== reel.category)
+      ].slice(0, 3);
+      document.getElementById('relatedReelsGrid').innerHTML = related.map(buildReelCardHtml).join('');
+    }
+
+    function renderDmTable() {
+      const tbody = document.getElementById('dmTableBody');
+      tbody.innerHTML = REELS_DATA.map(r => `
+        <tr class="hover:bg-white/[0.02] transition">
+          <td class="px-4 py-3.5">
+            <span class="px-2.5 py-1 rounded-full bg-flame/15 border border-flame/30 text-flame text-xs font-extrabold">${r.keyword}</span>
+          </td>
+          <td class="px-4 py-3.5 font-medium text-white">${escapeHtml(r.title)}</td>
+          <td class="px-4 py-3.5 font-mono text-xs text-zinc-400">#/reel/${r.slug}</td>
+          <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-2">
+            <button type="button" data-slug="${r.slug}" class="reel-open-trigger px-3 py-1.5 rounded-lg bg-surface border border-borderDark hover:border-flame text-xs font-semibold text-zinc-200 transition">Test Jump</button>
+            <button type="button" data-copy-slug="${r.slug}" class="copy-dm-btn px-3 py-1.5 rounded-lg bg-flame hover:bg-flameHover text-xs font-semibold text-white transition">Copy Link</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      const views = {
+        home: document.getElementById('viewHome'),
+        reel: document.getElementById('viewReelDetail'),
+        github: document.getElementById('viewGithub'),
+        skills: document.getElementById('viewSkills'),
+        'claude-skill': document.getElementById('viewClaudeSkill'),
+        'reel-pack': document.getElementById('viewReelPack'),
+        help: document.getElementById('viewHelp'),
+        'dm-flow': document.getElementById('viewDmFlow'),
+        about: document.getElementById('viewAbout')
+      };
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== state.view);
+      });
+
+      renderAuthUI();
+      renderNavHighlight();
+      if (state.view === 'home') renderHome();
+      if (state.view === 'reel') renderReelDetail();
+      if (state.view === 'github') renderGithubHub();
+      if (state.view === 'skills') renderSkillsHub();
+      if (state.view === 'dm-flow') renderDmTable();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function openAuthModal(mode) {
+      state.authMode = mode;
+      const modal = document.getElementById('authModal');
+      const nameField = document.getElementById('authNameField');
+      const title = document.getElementById('authModalTitle');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const tabLogin = document.getElementById('tabLoginBtn');
+      const tabSignup = document.getElementById('tabSignupBtn');
+
+      const isSignup = mode === 'signup';
+      nameField.classList.toggle('hidden', !isSignup);
+      title.textContent = isSignup ? 'Create your free account' : 'Welcome back';
+      submitBtn.textContent = isSignup ? 'Create Free Account' : 'Log in';
+
+      tabLogin.className = `flex-1 py-2 rounded-lg text-sm font-bold transition ${!isSignup ? 'bg-flame text-white' : 'bg-surface text-zinc-400 hover:text-white'}`;
+      tabSignup.className = `flex-1 py-2 rounded-lg text-sm font-bold transition ${isSignup ? 'bg-flame text-white' : 'bg-surface text-zinc-400 hover:text-white'}`;
+
+      modal.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function openReelPackModal() {
+      // Fire background click-interest notification to owner's Gmail (demand validation!)
+      sendOwnerEmailNotification('AI Reel Pack (Rs 99) — Someone Clicked Buy!', {
+        event: 'AI Reel Pack ₹99 button clicked',
+        page: window.location.href,
+        timestamp: new Date().toISOString()
+      });
+      document.getElementById('reelPackModal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeReelPackModal() {
+      document.getElementById('reelPackModal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('.cat-chip');
+      if (catBtn) {
+        state.category = catBtn.getAttribute('data-cat');
+        state.savedOnly = false;
+        renderHome();
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      const quickKw = e.target.closest('.quick-kw');
+      if (quickKw) {
+        const kw = quickKw.getAttribute('data-quick-kw');
+        const input = document.getElementById('searchInput');
+        input.value = kw;
+        state.search = kw;
+        state.category = 'All';
+        state.savedOnly = false;
+        document.getElementById('clearSearchBtn').classList.remove('hidden');
+        renderHome();
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      const saveBtn = e.target.closest('.save-card-btn');
+      if (saveBtn) {
+        e.stopPropagation();
+        const id = saveBtn.getAttribute('data-save-id');
+        if (state.savedIds.includes(id)) {
+          state.savedIds = state.savedIds.filter(x => x !== id);
+          showToast('Removed from saved tools');
+        } else {
+          state.savedIds.push(id);
+          showToast('Tool bookmarked!');
+        }
+        persistState();
+        renderAll();
+        return;
+      }
+
+      const copyDmBtn = e.target.closest('.copy-dm-btn');
+      if (copyDmBtn) {
+        e.stopPropagation();
+        const slug = copyDmBtn.getAttribute('data-copy-slug');
+        copyText(getShareUrl(`#/reel/${slug}`), `DM link copied: #/reel/${slug}`);
+        return;
+      }
+
+      const copySkillBtn = e.target.closest('.copy-skill-btn');
+      if (copySkillBtn) {
+        const id = copySkillBtn.getAttribute('data-copy-skill');
+        const s = SKILLS_DATA.find(x => x.id === id);
+        if (s) copyText(s.prompt, `Copied prompt: ${s.title}`);
+        return;
+      }
+
+      const dlSkillBtn = e.target.closest('.dl-skill-btn');
+      if (dlSkillBtn) {
+        const id = dlSkillBtn.getAttribute('data-dl-skill');
+        const s = SKILLS_DATA.find(x => x.id === id);
+        if (s) downloadTextFile(s.filename, s.prompt);
+        return;
+      }
+
+      const openSkillBtn = e.target.closest('.open-skill-btn');
+      if (openSkillBtn) {
+        navigate(`#/skills/${openSkillBtn.getAttribute('data-open-skill')}`);
+        return;
+      }
+
+      const copySkillUrlBtn = e.target.closest('.copy-skill-url-btn');
+      if (copySkillUrlBtn) {
+        const slug = copySkillUrlBtn.getAttribute('data-copy-skill-url');
+        copyText(getShareUrl(`#/skills/${slug}`), `Skill link copied: #/skills/${slug}`);
+        return;
+      }
+
+      const openTrigger = e.target.closest('.reel-open-trigger');
+      if (openTrigger) {
+        const slug = openTrigger.getAttribute('data-slug');
+        navigate(`#/reel/${slug}`);
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        const target = navBtn.getAttribute('data-nav');
+        document.getElementById('mobileMenu').classList.add('hidden');
+        if (target === 'home') navigate('#/');
+        else navigate(`#/${target}`);
+        return;
+      }
+    });
+
+    document.getElementById('navBrandBtn').addEventListener('click', () => navigate('#/'));
+    document.getElementById('hubGithubBtn').addEventListener('click', () => navigate('#/github'));
+    document.getElementById('hubSkillsBtn').addEventListener('click', () => navigate('#/skills'));
+    document.getElementById('hubClaudeSkillBtn').addEventListener('click', () => navigate('#/claude-skill'));
+    document.getElementById('hubReelPackBtn').addEventListener('click', () => navigate('#/reel-pack'));
+    document.getElementById('homeSeeAllSkillsBtn').addEventListener('click', () => navigate('#/skills'));
+    document.getElementById('hubReelsBtn').addEventListener('click', () => navigate('#/dm-flow'));
+    document.getElementById('floatingHelpBtn').addEventListener('click', () => navigate('#/help'));
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search.trim());
+      renderHome();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('githubSearchInput').addEventListener('input', (e) => {
+      state.githubSearch = e.target.value;
+      renderGithubHub();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('skillsSearchInput').addEventListener('input', (e) => {
+      state.skillsSearch = e.target.value;
+      renderSkillsHub();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      state.search = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderHome();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      state.search = '';
+      state.category = 'All';
+      state.savedOnly = false;
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderHome();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('toggleSavedOnlyBtn').addEventListener('click', () => {
+      state.savedOnly = !state.savedOnly;
+      renderHome();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderHome();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('homeClientCtaBtn').addEventListener('click', () => navigate('#/reel-pack'));
+    document.getElementById('backToHomeBtn').addEventListener('click', () => navigate('#/'));
+    document.getElementById('relatedSeeAllBtn').addEventListener('click', () => navigate('#/'));
+
+    document.getElementById('copyDetailUrlBtn').addEventListener('click', () => {
+      if (state.activeSlug) copyText(getShareUrl(`#/reel/${state.activeSlug}`), 'Reel DM URL copied!');
+    });
+
+    document.getElementById('detailCopyToolLinkBtn').addEventListener('click', () => {
+      const reel = REELS_DATA.find(r => r.slug === state.activeSlug);
+      if (reel) copyText(reel.toolUrl, 'Tool link copied!');
+    });
+
+    document.getElementById('detailBookmarkBtn').addEventListener('click', () => {
+      const reel = REELS_DATA.find(r => r.slug === state.activeSlug);
+      if (!reel) return;
+      if (state.savedIds.includes(reel.id)) {
+        state.savedIds = state.savedIds.filter(x => x !== reel.id);
+        showToast('Removed from saved tools');
+      } else {
+        state.savedIds.push(reel.id);
+        showToast('Tool bookmarked!');
+      }
+      persistState();
+      renderReelDetail();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('detailPlayBtn').addEventListener('click', () => {
+      if (!currentDetailReel || !currentDetailReel.video) return;
+      const box = document.getElementById('detailVideoContainer');
+      if (!box) return;
+      box.innerHTML = '<video controls autoplay playsinline preload="none" poster="' + currentDetailReel.thumb + '" class="w-full h-full object-cover bg-black"><source src="videos/' + currentDetailReel.video + '" type="video/mp4">Your browser does not support video playback.</video>';
+    });
+    document.getElementById('detailStopPlayBtn').addEventListener('click', () => {
+      document.getElementById('detailPlayingPanel').classList.add('hidden');
+    });
+    document.getElementById('detailBackToPosterBtn').addEventListener('click', () => {
+      document.getElementById('detailPlayingPanel').classList.add('hidden');
+    });
+
+    // AI Reel Pack Modal & Lead Alert
+    document.getElementById('buyReelPackBtn').addEventListener('click', openReelPackModal);
+    document.getElementById('closeReelPackModalBtn').addEventListener('click', closeReelPackModal);
+    document.getElementById('reelPackModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('reelPackModal')) closeReelPackModal();
+    });
+
+    document.getElementById('reelPackLeadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('packLeadName').value.trim();
+      const contact = document.getElementById('packLeadContact').value.trim();
+      const sent = await sendOwnerEmailNotification('AI Reel Pack (Rs 99) Buyer Request!', {
+        buyer_name: name,
+        buyer_contact: contact,
+        bundle: 'AI Reel Pack (₹99)'
+      });
+      e.target.reset();
+      closeReelPackModal();
+      showToast(sent ? `Request sent to ${OWNER_EMAIL}! We will reach out shortly.` : `Request saved — you can also ping +91 ${OWNER_WHATSAPP.slice(2)} on WhatsApp!`);
+    });
+
+    // Help Desk Form (Gmail + WhatsApp)
+    document.getElementById('helpDeskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('helpName').value.trim();
+      const contact = document.getElementById('helpContact').value.trim();
+      const topic = document.getElementById('helpTopic').value;
+      const message = document.getElementById('helpMessage').value.trim();
+      const sent = await sendOwnerEmailNotification(`Help Desk: ${topic} (${name})`, {
+        name,
+        contact,
+        topic,
+        message
+      });
+      e.target.reset();
+      showToast(sent ? `Help ticket sent to ${OWNER_EMAIL}!` : `Ticket recorded — tap WhatsApp for instant reply!`);
+    });
+
+    document.getElementById('helpSendWhatsappBtn').addEventListener('click', () => {
+      const name = document.getElementById('helpName').value.trim() || 'Visitor';
+      const topic = document.getElementById('helpTopic').value;
+      const message = document.getElementById('helpMessage').value.trim() || 'I need help with ai with reze.';
+      const text = encodeURIComponent(`Hi ai with reze!\nName: ${name}\nTopic: ${topic}\nProblem: ${message}`);
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // Auth Modal
+    document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('openSignupBtn').addEventListener('click', () => openAuthModal('signup'));
+    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+    document.getElementById('tabLoginBtn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('tabSignupBtn').addEventListener('click', () => openAuthModal('signup'));
+    document.getElementById('authModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('authModal')) closeAuthModal();
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      const name = document.getElementById('authNameInput').value.trim() || email.split('@')[0];
+      state.user = { name, email };
+      persistState();
+      closeAuthModal();
+      renderAuthUI();
+      showToast(`Welcome, ${name}! (Demo session active)`);
+    });
+
+    document.getElementById('googleDemoAuthBtn').addEventListener('click', () => {
+      state.user = { name: 'Creator User', email: 'creator@aiwithreze.in' };
+      persistState();
+      closeAuthModal();
+      renderAuthUI();
+      showToast('Signed in with Google (demo preview)');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      state.user = null;
+      persistState();
+      renderAuthUI();
+      showToast('Logged out successfully');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const handle = document.getElementById('contactHandle').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      await sendOwnerEmailNotification(`Contact Form: ${name}`, { name, handle, message: msg });
+      e.target.reset();
+      showToast(`Thanks ${name}! Your message has been sent to ${OWNER_EMAIL}.`);
+    });
+
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  </script>
+</body>
+</html>
