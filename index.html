@@ -390,30 +390,39 @@
                 </div>
               </div>
 
-              <!-- Interactive Preview Simulation Banner -->
-              <div id="detailPlayingPanel" class="hidden absolute inset-0 bg-obsidian/95 p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-flame">
-                    <span class="w-2 h-2 rounded-full bg-flame animate-ping"></span>
-                    Lazy-Load Video Ready
-                  </span>
-                  <button id="detailStopPlayBtn" type="button" class="p-1.5 rounded-lg bg-card border border-borderDark text-zinc-300 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                  </button>
-                </div>
-                <div class="text-center space-y-3 my-auto">
-                  <div class="w-14 h-14 rounded-2xl bg-flame/15 border border-flame/30 text-flame flex items-center justify-center mx-auto">
-                    <i data-lucide="film" class="w-7 h-7"></i>
+              <!-- Real Inline HTML5 Reel Video Player -->
+              <div id="detailPlayingPanel" class="hidden absolute inset-0 bg-black flex flex-col">
+                <button id="detailStopPlayBtn" type="button" aria-label="Close video player" class="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/75 border border-white/15 text-zinc-200 hover:text-white hover:bg-flame transition">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <video id="detailVideoPlayer" controls playsinline preload="none" class="w-full h-full object-cover bg-black"></video>
+                <!-- Half-Watch (50%) Instagram Popup Overlay -->
+                <div id="detailHalfWatchOverlay" class="hidden absolute inset-0 z-10 bg-obsidian/90 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-pink-500/30">
+                    <i data-lucide="instagram" class="w-7 h-7"></i>
                   </div>
-                  <h4 id="detailPlayingTitle" class="text-base font-bold text-white"></h4>
-                  <p class="text-xs text-zinc-400 leading-relaxed">
-                    In the deployed GitHub Pages package, your real <code id="detailPlayingFile" class="text-flame"></code> video streams here with lazy loading (<code class="text-zinc-300">preload="none"</code>).
-                  </p>
-                  <div class="w-full bg-card rounded-full h-1.5 overflow-hidden">
-                    <div class="bg-flame h-full w-2/3 rounded-full"></div>
+                  <div class="space-y-1.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-flame/20 border border-flame/40 text-flame text-[10px] font-extrabold uppercase tracking-wider">Preview Ended</span>
+                    <h4 class="text-lg font-black text-white leading-tight">Watch the Full Reel on Instagram</h4>
+                    <p class="text-xs text-zinc-300 leading-relaxed">Continue watching on <strong class="text-white">@ai_with_reze</strong> and grab daily free AI tools &amp; GitHub repos.</p>
                   </div>
+                  <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-flame to-pink-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-lg shadow-flame/30 transition">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>Watch on Instagram ↗</span>
+                  </a>
+                  <button id="detailReplayHalfBtn" type="button" class="w-full py-2 px-4 rounded-xl bg-card border border-borderDark hover:border-flame text-xs font-semibold text-zinc-300 hover:text-white transition">Replay Preview</button>
                 </div>
-                <button id="detailBackToPosterBtn" type="button" class="w-full py-2.5 rounded-xl bg-card border border-borderDark text-xs font-semibold text-zinc-200 hover:border-flame transition">Back to Thumbnail</button>
+                <div id="detailVideoFallback" class="hidden absolute inset-0 z-10 bg-obsidian/95 p-6 flex flex-col items-center justify-center text-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-flame/15 border border-flame/35 text-flame flex items-center justify-center">
+                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <h4 id="detailPlayingTitle" class="text-base font-bold text-white"></h4>
+                    <p class="text-xs text-zinc-400">Watch this full reel directly on Instagram.</p>
+                  </div>
+                  <a href="https://instagram.com/ai_with_reze" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-flame hover:bg-flameHover text-white text-xs font-bold transition">Watch on Instagram @ai_with_reze ↗</a>
+                  <button id="detailBackToPosterBtn" type="button" class="w-full py-2.5 rounded-xl bg-card border border-borderDark text-xs font-semibold text-zinc-200 hover:border-flame transition">Back to Thumbnail</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1415,10 +1424,9 @@
       document.getElementById('detailThumbImg').alt = reel.title;
       document.getElementById('detailKeywordPill').textContent = `DM: ${reel.keyword}`;
       document.getElementById('detailDurationPill').textContent = reel.duration;
-      document.getElementById('detailVideoFileLabel').textContent = reel.videoFile;
+      document.getElementById('detailVideoFileLabel').textContent = 'Watch Reel';
       document.getElementById('detailPlayingTitle').textContent = reel.title;
-      document.getElementById('detailPlayingFile').textContent = `videos/${reel.videoFile}`;
-      document.getElementById('detailPlayingPanel').classList.add('hidden');
+      stopDetailVideo();
 
       document.getElementById('detailCategoryBadge').textContent = reel.category;
       document.getElementById('detailTitle').textContent = reel.title;
@@ -1743,15 +1751,82 @@
       if (window.lucide) window.lucide.createIcons();
     });
 
+    let halfWatchTriggered = false;
+
+    function stopDetailVideo() {
+      halfWatchTriggered = false;
+      const panel = document.getElementById('detailPlayingPanel');
+      const vid = document.getElementById('detailVideoPlayer');
+      const fb = document.getElementById('detailVideoFallback');
+      const hw = document.getElementById('detailHalfWatchOverlay');
+      if (vid) {
+        try { vid.pause(); } catch (_) {}
+        vid.removeAttribute('src');
+        vid.load();
+      }
+      if (fb) fb.classList.add('hidden');
+      if (hw) hw.classList.add('hidden');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function checkHalfWatchLimit() {
+      const vid = document.getElementById('detailVideoPlayer');
+      const hw = document.getElementById('detailHalfWatchOverlay');
+      if (!vid || !hw || !vid.duration || !isFinite(vid.duration)) return;
+      const halfPoint = vid.duration * 0.5;
+      if (vid.currentTime >= halfPoint) {
+        halfWatchTriggered = true;
+        try { vid.pause(); } catch (_) {}
+        vid.currentTime = halfPoint;
+        hw.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    const detailVidEl = document.getElementById('detailVideoPlayer');
+    detailVidEl.addEventListener('timeupdate', checkHalfWatchLimit);
+    detailVidEl.addEventListener('seeking', checkHalfWatchLimit);
+    detailVidEl.addEventListener('error', () => {
+      const panel = document.getElementById('detailPlayingPanel');
+      const fb = document.getElementById('detailVideoFallback');
+      if (panel && !panel.classList.contains('hidden') && fb) {
+        fb.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('detailReplayHalfBtn').addEventListener('click', () => {
+      halfWatchTriggered = false;
+      const vid = document.getElementById('detailVideoPlayer');
+      const hw = document.getElementById('detailHalfWatchOverlay');
+      if (hw) hw.classList.add('hidden');
+      if (vid) {
+        vid.currentTime = 0;
+        const p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
+
     document.getElementById('detailPlayBtn').addEventListener('click', () => {
-      document.getElementById('detailPlayingPanel').classList.remove('hidden');
+      const reel = REELS_DATA.find(r => r.slug === state.activeSlug);
+      if (!reel) return;
+      halfWatchTriggered = false;
+      const panel = document.getElementById('detailPlayingPanel');
+      const vid = document.getElementById('detailVideoPlayer');
+      const fb = document.getElementById('detailVideoFallback');
+      const hw = document.getElementById('detailHalfWatchOverlay');
+      if (fb) fb.classList.add('hidden');
+      if (hw) hw.classList.add('hidden');
+      panel.classList.remove('hidden');
+      vid.poster = reel.thumb;
+      vid.src = 'videos/' + reel.videoFile;
+      vid.load();
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
     });
-    document.getElementById('detailStopPlayBtn').addEventListener('click', () => {
-      document.getElementById('detailPlayingPanel').classList.add('hidden');
-    });
-    document.getElementById('detailBackToPosterBtn').addEventListener('click', () => {
-      document.getElementById('detailPlayingPanel').classList.add('hidden');
-    });
+    document.getElementById('detailStopPlayBtn').addEventListener('click', stopDetailVideo);
+    document.getElementById('detailBackToPosterBtn').addEventListener('click', stopDetailVideo);
 
     // AI Reel Pack Modal & Lead Alert
     document.getElementById('buyReelPackBtn').addEventListener('click', openReelPackModal);
