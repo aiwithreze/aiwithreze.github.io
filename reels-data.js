@@ -271,5 +271,30 @@ window.REELS_DATA = [
           'Enable automated trending topic discovery and SEO title/tag generation.',
           'Review your queued videos and publish consistently every day.'
         ]
+      },
+      {
+        id: 'r12',
+        slug: 'antigravity-reel-editing',
+        keyword: 'FREE',
+        title: 'Free Reel Editing With Google Antigravity',
+        shortDesc: 'No paid editor plan: use Google Antigravity AI agent on your PC to crop, caption, watermark and export reels automatically.',
+        category: 'Creators',
+        duration: '0:26',
+        durationSec: 25.9,
+        videoFile: 'antigravity_reel.mp4',
+        thumb: 'assets/thumbs/antigravity_reel.jpg',
+        toolName: 'Google Antigravity',
+        linkType: 'Free Download',
+        toolUrl: 'https://antigravity.google/download/',
+        tools: [
+          { tag: 'AI AGENT EDITOR', name: 'Google Antigravity', tone: 'cyan', repo: 'antigravity.google', url: 'https://antigravity.google/download/', isGithub: false }
+        ],
+        steps: [
+          'Download Google Antigravity free from antigravity.google/download and sign in with your Google account.',
+          'Make a reel-tools folder with input, output and assets folders; put your raw video in input and logo/music in assets.',
+          'Open reel-tools in Antigravity and give the agent the master prompt from the full setup pack (9:16 crop, cut silence, captions, watermark, 30fps MP4 export to output).',
+          'Tell the agent to edit the input video with the master prompt; give permission only for the reel-tools folder.',
+          'Your finished reel-final.mp4 appears in the output folder.'
+        ]
       }
     ];
