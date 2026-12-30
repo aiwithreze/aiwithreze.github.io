@@ -1,6 +1,37 @@
 // Edit this file anytime to add new Reels, DM keywords, or GitHub links.
 window.REELS_DATA = [
       {
+        id: 'r13',
+        slug: 'claude-ultra-free-dodo-payments',
+        keyword: 'FREE',
+        title: 'Claude Ultra Free for 6 Months + Dodo Payments Setup',
+        shortDesc: 'Full A to Z setup: Anthropic Claude for Open Source program ($200/month Ultra at $0 for 6 months) plus Dodo Payments connected to Claude for selling in 220+ countries.',
+        category: 'Setup',
+        duration: '0:56',
+        durationSec: 55.5,
+        videoFile: 'claude_ultra_free_reel.mp4',
+        thumb: 'assets/thumbs/claude_ultra_free_reel.jpg',
+        toolName: 'Claude for Open Source + Dodo Payments',
+        linkType: 'Official Apply Link',
+        toolUrl: 'https://claude.com/contact-sales/claude-for-oss',
+        tools: [
+          { tag: 'APPLY HERE', name: 'Claude for Open Source', tone: 'flame', repo: 'claude.com/contact-sales/claude-for-oss', url: 'https://claude.com/contact-sales/claude-for-oss', isGithub: false },
+          { tag: 'PAYMENTS 220+ COUNTRIES', name: 'Dodo Payments', tone: 'cyan', repo: 'dodopayments.com', url: 'https://dodopayments.com', isGithub: false },
+          { tag: 'MCP DOCS', name: 'Dodo MCP Server Docs', tone: 'violet', repo: 'docs.dodopayments.com', url: 'https://docs.dodopayments.com/developer-resources/mcp-server', isGithub: false }
+        ],
+        steps: [
+          'PART 1 — Claude Ultra free: ye Anthropic ka official Claude for Open Source program hai. Approve hone par $200/month wala Ultra plan 6 mahine $0 me milta hai — Claude Code, Cowork, Fable aur almost unlimited usage ke saath. Apply: claude.com/contact-sales/claude-for-oss',
+          'Eligibility samajh lo: ye sabke liye free trial nahi hai, open-source maintainers/contributors ke liye hai aur Anthropic review karta hai, approval guarantee nahi. Basic shartein: 18+, GitHub account 2+ saal purana, pichhle 90 din me public OSS activity, OSI license (MIT/Apache).',
+          'In 5 routes me se koi EK chahiye: (1) package ke 500+ dependent repos / 100+ dependent packages / 200,000+ monthly downloads, (2) bade foundation project ke listed committer, (3) 12 mahine me dusro ke repos me 100+ merged PRs, (4) repo me 20+ outside contributors, (5) OpenSSF criticality score 0.4+. Project chhota hai lekin log depend karte hain to bhi apply karke explain kar sakte ho.',
+          'Apply steps: link kholo, Apply now dabao, naam aur wahi email dalo jispar Claude account hai, GitHub connect karke main public repo select karo, impact ke numbers likho (downloads/dependents/PRs), likho Ultra ka use kaise karoge (issue triage, PR review, docs), submit kar do — 30 second ka kaam.',
+          'Approve hone par email me activation link aayega, 90 din ke andar activate karna hai. 6 mahine activation se shuru, khatam hone se pehle email aayega, phir wapas Free plan — paisa apne aap nahi katega. Reject par email nahi aata. WARNING: koi coupon/one-click trial nahi hai, jo login ya card mange wo scam hai, sirf official link use karo.',
+          'PART 2 — Dodo Payments: dodopayments.com par free account banao. Isse 220+ countries, 40+ payment methods se payment le sakte ho.',
+          'Claude kholo > Customize > Connectors > Add custom connector. Naam "Dodo Payments" rakho, URL me https://mcp.dodopayments.com/mcp paste karo. Browser me Dodo sign-in khulega, login karke approve kar do — API key ki zarurat nahi, OAuth sign-in hai.',
+          'Connected hone ke baad Claude ko bolo: "Meri app ke liye Dodo Payments setup kar do — product banao, price lagao, checkout link do." 10 minute me setup ho jayega. Claude Code wale terminal me chalao: claude mcp add --transport http dodopayments https://mcp.dodopayments.com/mcp phir /mcp se sign in karo.',
+          'Important: pehle TEST mode me try karo, phir LIVE. Verification aam taur par 1 din se kam me. Connection band karna ho to Dodo dashboard Settings > Connected Apps se revoke karo. API key/password kisi ko mat do.'
+        ]
+      },
+      {
         id: 'r2',
         slug: 'study-tools',
         keyword: 'STUDY',
