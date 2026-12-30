@@ -76,5 +76,31 @@ window.REELS_DATA = [
           'Tell the agent to edit the input video with the master prompt; give permission only for the reel-tools folder.',
           'Your finished reel-final.mp4 appears in the output folder.'
         ]
+      },
+      {
+        id: 'r4',
+        slug: 'faceless-youtube-tools',
+        keyword: 'FREE',
+        title: '3 Free Faceless YouTube Tools (Zero Budget)',
+        shortDesc: 'Zero-budget faceless channel stack: Edge TTS free neural voiceovers, Openverse royalty-free photos and audio, and Earshot text-to-SFX sound effects.',
+        category: 'Creators',
+        duration: '0:32',
+        durationSec: 31.6,
+        videoFile: 'free_ai_v3_yt_reel.mp4',
+        thumb: 'assets/thumbs/free_ai_v3_yt_reel.jpg',
+        toolName: 'Edge TTS + Openverse + Earshot',
+        linkType: 'GitHub + Web',
+        toolUrl: 'https://github.com/rany2/edge-tts',
+        tools: [
+          { tag: 'FREE VOICEOVER', name: 'Edge TTS', tone: 'emerald', repo: 'rany2/edge-tts', url: 'https://github.com/rany2/edge-tts', isGithub: true },
+          { tag: 'ROYALTY-FREE MEDIA', name: 'Openverse', tone: 'cyan', repo: 'openverse.org', url: 'https://openverse.org', isGithub: false },
+          { tag: 'TEXT TO SFX', name: 'Earshot', tone: 'violet', repo: 'Leonxlnx/earshot', url: 'https://github.com/Leonxlnx/earshot', isGithub: true }
+        ],
+        steps: [
+          'Voiceover (Edge TTS): install Python, then run pip install edge-tts. Generate a free neural voiceover from your script with the edge-tts command, pick a Hindi or English voice, and save it as an MP3. No API key or fee needed.',
+          'Media (Openverse): open openverse.org, search for the photo or audio you need, check the licence shown on the result, download it, and keep the credit line if the licence asks for attribution.',
+          'Sound effects (Earshot): install Earshot from its GitHub page (github.com/Leonxlnx/earshot — install from GitHub, the earshot name on PyPI is a different project). Ask for a sound in plain words, like a whoosh or pop, render it, and drop the file into your editor on the cut.',
+          'Assemble: voiceover first, then Openverse visuals on top, then Earshot whoosh/pop effects on transitions. Export vertical 1080x1920 and upload.'
+        ]
       }
     ];
