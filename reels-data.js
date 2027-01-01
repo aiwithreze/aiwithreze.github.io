@@ -1,6 +1,34 @@
 // Edit this file anytime to add new Reels, DM keywords, or GitHub links.
 window.REELS_DATA = [
       {
+        id: 'r15',
+        slug: 'upscayl-free-4k-photo',
+        keyword: 'FREE',
+        title: 'Blurry Photo to 4K for FREE? Upscayl Setup',
+        shortDesc: 'Free open-source AI image upscaler that runs offline on Windows, Mac and Linux. No credits, no watermark, photos never uploaded.',
+        category: 'Creators',
+        duration: '0:16',
+        durationSec: 15.5,
+        videoFile: 'upscayl_free_4k_reel.mp4',
+        thumb: 'assets/thumbs/upscayl_free_4k_reel.jpg',
+        toolName: 'Upscayl',
+        linkType: 'Free Download',
+        toolUrl: 'https://upscayl.org',
+        tools: [
+          { tag: 'OFFICIAL SITE', name: 'Upscayl', tone: 'emerald', repo: 'upscayl.org', url: 'https://upscayl.org', isGithub: false },
+          { tag: 'OPEN SOURCE', name: 'Upscayl GitHub', tone: 'cyan', repo: 'upscayl/upscayl', url: 'https://github.com/upscayl/upscayl/', isGithub: true }
+        ],
+        steps: [
+          'STEP 1 — Computer par upscayl.org kholo, Download par click karo. Sirf official site ya GitHub se download karo, random sites se nahi.',
+          'STEP 2 — Install karo: Windows par .exe file install karo. Mac par .dmg kholo aur Upscayl ko Applications me drag karo (ya Terminal me: brew install --cask upscayl). Linux par AppImage download karke executable permission do, phir double-click karo.',
+          'Dhyan do: Upscayl ko Vulkan-compatible graphics card (GPU) chahiye. Kuch purane integrated graphics par ye nahi chalta — free hai, ek photo try karke check kar lo.',
+          'STEP 3 — App kholo, apni blurry/low-quality photo select karo.',
+          'STEP 4 — Model choose karo: photos ke liye default/Real-ESRGAN model, anime/digital art ke liye digital art model.',
+          'STEP 5 — Upscale size select karo (2x ya 4x), output folder choose karo, Upscayl button dabao. Kuch seconds me badi, crisp image usi folder me mil jayegi. Internet ki zaroorat nahi, sab offline hota hai.',
+          'Note: ye low-resolution/pixelated photo ko bada aur sharp karta hai; badly out-of-focus photo ko magic se perfect nahi bana sakta. Desktop app bilkul free hai; cloud version paid hai, uski zaroorat nahi.'
+        ]
+      },
+      {
         id: 'r14',
         slug: 'github-student-pack',
         keyword: 'STUDENT',
