@@ -1,6 +1,33 @@
 // Edit this file anytime to add new Reels, DM keywords, or GitHub links.
 window.REELS_DATA = [
       {
+        id: 'r14',
+        slug: 'github-student-pack',
+        keyword: 'STUDENT',
+        title: 'Rs 1 Lakh Ke Pro Tools FREE For Students — GitHub Student Pack',
+        shortDesc: 'College email hai to GitHub Student Developer Pack se Copilot Pro, free domain, hosting credits aur 100+ pro tools bilkul free. Pura A to Z setup yahan hai.',
+        category: 'Students',
+        duration: '0:16',
+        durationSec: 15.5,
+        videoFile: 'github_student_pack_reel.mp4',
+        thumb: 'assets/thumbs/github_student_pack_reel.jpg',
+        toolName: 'GitHub Student Developer Pack',
+        linkType: 'Official Apply Link',
+        toolUrl: 'https://education.github.com/pack',
+        tools: [
+          { tag: 'APPLY HERE', name: 'GitHub Student Developer Pack', tone: 'emerald', repo: 'education.github.com/pack', url: 'https://education.github.com/pack', isGithub: false },
+          { tag: 'ACCOUNT BANAAO', name: 'GitHub Sign Up', tone: 'cyan', repo: 'github.com', url: 'https://github.com', isGithub: false }
+        ],
+        steps: [
+          'Kya milta hai FREE: GitHub Copilot Pro (AI coding assistant), free domain name (1 saal), free hosting/cloud credits, aur 100+ pro developer tools.',
+          'STEP 1 — GitHub account banao: github.com par jao, Sign up karo. College email use karo agar hai, approval fast hota hai.',
+          'STEP 2 — Student Pack ke liye apply karo: education.github.com/pack par jao, "Sign up for Student Developer Pack" dabao, apni school/college ka naam select karo, college email add karo ya student ID card ki photo upload karo, phir Submit karo.',
+          'STEP 3 — Approval ka wait karo: aam taur par kuch din lagte hain, kabhi-kabhi jaldi bhi ho jata hai. Approval email aayega.',
+          'STEP 4 — Benefits activate karo: education.github.com/pack par wapas jao, jo tool chahiye (Copilot, domain, hosting) us par click karke activate karo. Har tool apni website par free plan dega, GitHub account se login karna hoga.',
+          'Dhyan do: student hona zaroori hai, ID/email se verify hota hai. Approval GitHub ke haath me hai, guaranteed nahi hai. Pack student rehne tak renew hota hai.'
+        ]
+      },
+      {
         id: 'r13',
         slug: 'claude-ultra-free-dodo-payments',
         keyword: 'FREE',
