@@ -1,6 +1,34 @@
 // Edit this file anytime to add new Reels, DM keywords, or GitHub links.
 window.REELS_DATA = [
       {
+        id: 'r17',
+        slug: 'voicestudio-free-voice',
+        keyword: 'FREE',
+        title: 'ElevenLabs Limit Khatam? VoiceStudio FREE Setup',
+        shortDesc: 'Free open-source ElevenLabs alternative: voice clone aur voice design apne computer par, bina credits, bina subscription.',
+        category: 'Creators',
+        duration: '0:16',
+        durationSec: 16.0,
+        videoFile: 'voicestudio_free_voice_reel.mp4',
+        thumb: 'assets/thumbs/voicestudio_free_voice_reel.jpg',
+        toolName: 'VoiceStudio',
+        linkType: 'GitHub',
+        toolUrl: 'https://github.com/debpalash/VoiceStudio',
+        tools: [
+          { tag: 'OPEN SOURCE', name: 'VoiceStudio GitHub', tone: 'emerald', repo: 'debpalash/VoiceStudio', url: 'https://github.com/debpalash/VoiceStudio', isGithub: true }
+        ],
+        steps: [
+          'STEP 1 — GitHub page kholo: github.com/debpalash/VoiceStudio par jao. Ye free open-source ElevenLabs alternative hai jo tumhare apne computer par chalta hai — koi account, credits ya subscription nahi chahiye.',
+          'STEP 2 — Apne system ke liye download karo: GitHub page ke Releases/Download section se Windows, Mac ya Linux ke liye installer download karo. Sirf official GitHub page se download karo, random sites se nahi.',
+          'Dhyan do: ye local app hai, isliye computer me achhi RAM (8 GB ya zyada) aur kuch GB khaali disk space chahiye. Pehli baar model download hoga, isliye internet lagega; uske baad voice banana apne computer par hota hai.',
+          'STEP 3 — Install karke app kholo: Windows par installer chalao, Mac par app ko Applications me daalo. Pehli baar khulne par default voice model download/setup hone do.',
+          'STEP 4 — Voice clone karo: Voice Cloning workspace kholo, apni saaf awaaz ki chhoti si recording (10-30 second, bina background shor ke) upload karo, phir apna script likho aur Generate dabao. Sirf apni ya permission wali awaaz hi clone karo.',
+          'STEP 5 — Ya nayi voice design karo: Voice Design me likho kaisi awaaz chahiye (jaise deep male Hindi narrator, fast pace), preview suno, pasand aaye to save kar lo.',
+          'STEP 6 — Audio export karo: bani hui voice ko WAV/MP3 me export karke apne editor (CapCut/Premiere) me daalo, visuals aur captions lagao, 1080x1920 export karo.',
+          'Note: app free hai, lekin default voice model ke licence terms client/commercial kaam se pehle GitHub page par check kar lo. ElevenLabs ki limit ki tension khatam — voice ab apne computer par free banti hai.'
+        ]
+      },
+      {
         id: 'r16',
         slug: 'edge-tts-free-voice',
         keyword: 'FREE',
