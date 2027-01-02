@@ -1,6 +1,33 @@
 // Edit this file anytime to add new Reels, DM keywords, or GitHub links.
 window.REELS_DATA = [
       {
+        id: 'r16',
+        slug: 'edge-tts-free-voice',
+        keyword: 'FREE',
+        title: 'Voiceover Bilkul FREE? Edge TTS Setup',
+        shortDesc: 'Free open-source text-to-speech: text daalo, natural Hindi/English voice MP3 milti hai. No credits, no API key, no watermark.',
+        category: 'Creators',
+        duration: '0:16',
+        durationSec: 15.8,
+        videoFile: 'edge_tts_free_voice_reel.mp4',
+        thumb: 'assets/thumbs/edge_tts_free_voice_reel.jpg',
+        toolName: 'Edge TTS',
+        linkType: 'GitHub',
+        toolUrl: 'https://github.com/rany2/edge-tts',
+        tools: [
+          { tag: 'OPEN SOURCE', name: 'Edge TTS GitHub', tone: 'emerald', repo: 'rany2/edge-tts', url: 'https://github.com/rany2/edge-tts', isGithub: true }
+        ],
+        steps: [
+          'STEP 1 — Computer par Python install karo: python.org se download karke install karo. Windows par install karte time "Add Python to PATH" wala tick zaroor lagao.',
+          'STEP 2 — Edge TTS install karo: Terminal (Mac/Linux) ya Command Prompt (Windows) kholo aur ye command chalao: pip install edge-tts',
+          'STEP 3 — Voices ki list dekho: edge-tts --list-voices chalao. Hindi ke liye hi-IN-SwaraNeural (female) ya hi-IN-MadhurNeural (male) jaise voices milenge, English ke liye en-IN-NeerjaNeural try karo.',
+          'STEP 4 — Voiceover banao: edge-tts --voice hi-IN-MadhurNeural --text "Tumhara script yahan likho" --write-media voice.mp3 — kuch seconds me voice.mp3 file ban jayegi.',
+          'STEP 5 — Speed/pitch adjust karo (optional): --rate=+10% se voice tez, --rate=-10% se slow hoti hai. Apni reel ke pace ke hisaab se set karo.',
+          'STEP 6 — voice.mp3 ko apne editor (CapCut/Premiere) me daalo, upar visuals aur captions lagao, 1080x1920 export karo. Bas, voiceover ready — bina ek rupaya diye.',
+          'Note: Edge TTS Microsoft Edge ki neural voices use karta hai, isliye internet connection chahiye. Koi API key ya account nahi chahiye, aur bilkul free hai.'
+        ]
+      },
+      {
         id: 'r15',
         slug: 'upscayl-free-4k-photo',
         keyword: 'FREE',
